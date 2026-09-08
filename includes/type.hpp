@@ -29,7 +29,7 @@ namespace cli_menu {
 
     /** Input & Output Methods */
 
-    void clipboardInputPaste() override;
+    void clipboardInputPaste(mt::CR_BOL sliced) override;
     void clipboardOutputCopy() override;
     void selectOutputDown() override;
     void selectOutputUp() override;
@@ -103,7 +103,7 @@ namespace cli_menu {
     void selectInputUp() override;
     void printInput(mt::CR_BOL withDesignedSticked) override;
     void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs) override;
+    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
 
     Word(
       mt::CR_STR keyw,
@@ -126,7 +126,7 @@ namespace cli_menu {
     void selectInputUp() override;
     void printInput(mt::CR_BOL withDesignedSticked) override;    
     void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs) override;
+    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
 
     Number(
       mt::CR_STR keyw,
@@ -155,7 +155,7 @@ namespace cli_menu {
     void selectInputUp() override;
     void printInput(mt::CR_BOL withDesignedSticked) override;
     void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs) override;
+    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
 
     Boolean(
       mt::CR_STR keyw,

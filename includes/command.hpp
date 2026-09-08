@@ -149,7 +149,7 @@ namespace cli_menu {
 
     /** End user generated data */
 
-    virtual void clipboardInputPaste() {}
+    virtual void clipboardInputPaste(mt::CR_BOL sliced) {}
     virtual void clipboardOutputCopy() {}
     virtual void selectInputDown() {}
     virtual void selectInputUp() {}
@@ -163,7 +163,7 @@ namespace cli_menu {
     virtual void resetOutput(mt::CR_BOL withMessage) {}
     virtual void resetDescendantInputs() {}
     virtual void resetDescendantOutputs() {}
-    virtual void strargv(mt::CR_VEC_STR rawstrs) {}
+    virtual void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) {}
 
   public:
     Command() = delete;

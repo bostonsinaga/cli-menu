@@ -507,37 +507,38 @@ namespace cli_menu {
   //_________|
 
   mt::UNORMAP_STR<mt::ARR_STR<CONTROL_TOTAL>> Langu::xControl::terms = {{ Langu::xManager::defaultISOCode, {
-    "show this help",             // CONTROL_COMMAND_HELP
-    "show controller list",       // CONTROL_CONTROLLER_LIST
-    "show children list",         // CONTROL_CHILDREN_LIST
-    "clear terminal screen",      // CONTROL_CLEAR_SCREEN
-    "go to next neighbor",        // CONTROL_NEIGHBOR_NEXT
-    "go to previous neighbor",    // CONTROL_NEIGHBOR_PREVIOUS
-    "enter children level",       // CONTROL_CHILDREN_ENTER
-    "execute callbacks",          // CONTROL_CHILDREN_EXECUTE
-    "modify this input",          // CONTROL_SWITCH_MODIFICATION
-    "select another node",        // CONTROL_SWITCH_SELECTION
-    "select input up",            // CONTROL_SELECT_INPUT_DOWN
-    "select input down",          // CONTROL_SELECT_INPUT_UP
-    "select output up",           // CONTROL_SELECT_OUTPUT_DOWN
-    "select output down",         // CONTROL_SELECT_OUTPUT_UP
-    "view this input",            // CONTROL_VIEW_INPUT_THIS
-    "view descendant inputs",     // CONTROL_VIEW_INPUT_CHILDREN
-    "view this output",           // CONTROL_VIEW_OUTPUT_THIS
-    "view descendant outputs",    // CONTROL_VIEW_OUTPUT_CHILDREN
-    "reset this input",           // CONTROL_RESET_INPUT_THIS
-    "reset descendant inputs",    // CONTROL_RESET_INPUT_DESCENDANTS
-    "reset this output",          // CONTROL_RESET_OUTPUT_THIS
-    "reset descendant outputs",   // CONTROL_RESET_OUTPUT_DESCENDANTS
-    "reset this data",            // CONTROL_RESET_DATA_THIS
-    "reset descendant data",      // CONTROL_RESET_DATA_DESCENDANTS
-    "copy text from this output", // CONTROL_COPY_OUTPUT
-    "paste text into this input", // CONTROL_PASTE_INPUT
-    "undo node level changes",    // CONTROL_NODE_LEVEL_UNDO
-    "redo node level changes",    // CONTROL_NODE_LEVEL_REDO
-    "back to parent level",       // CONTROL_PARENT_BACK
-    "back to root level",         // CONTROL_ROOT_BACK
-    "exit program"                // CONTROL_PROGRAM_QUIT
+    "show this help",                      // CONTROL_COMMAND_HELP
+    "show controller list",                // CONTROL_CONTROLLER_LIST
+    "show children list",                  // CONTROL_CHILDREN_LIST
+    "clear terminal screen",               // CONTROL_CLEAR_SCREEN
+    "go to next neighbor",                 // CONTROL_NEIGHBOR_NEXT
+    "go to previous neighbor",             // CONTROL_NEIGHBOR_PREVIOUS
+    "enter children level",                // CONTROL_CHILDREN_ENTER
+    "execute callbacks",                   // CONTROL_CHILDREN_EXECUTE
+    "modify this input",                   // CONTROL_SWITCH_MODIFICATION
+    "select another node",                 // CONTROL_SWITCH_SELECTION
+    "select input up",                     // CONTROL_SELECT_INPUT_DOWN
+    "select input down",                   // CONTROL_SELECT_INPUT_UP
+    "select output up",                    // CONTROL_SELECT_OUTPUT_DOWN
+    "select output down",                  // CONTROL_SELECT_OUTPUT_UP
+    "view this input",                     // CONTROL_VIEW_INPUT_THIS
+    "view descendant inputs",              // CONTROL_VIEW_INPUT_CHILDREN
+    "view this output",                    // CONTROL_VIEW_OUTPUT_THIS
+    "view descendant outputs",             // CONTROL_VIEW_OUTPUT_CHILDREN
+    "reset this input",                    // CONTROL_RESET_INPUT_THIS
+    "reset descendant inputs",             // CONTROL_RESET_INPUT_DESCENDANTS
+    "reset this output",                   // CONTROL_RESET_OUTPUT_THIS
+    "reset descendant outputs",            // CONTROL_RESET_OUTPUT_DESCENDANTS
+    "reset this data",                     // CONTROL_RESET_DATA_THIS
+    "reset descendant data",               // CONTROL_RESET_DATA_DESCENDANTS
+    "copy text from this output",          // CONTROL_COPY_OUTPUT
+    "paste unsliced text into this input", // CONTROL_PASTE_UNSLICED_INPUT
+    "paste sliced text into this input",   // CONTROL_PASTE_SLICED_INPUT
+    "undo node level changes",             // CONTROL_NODE_LEVEL_UNDO
+    "redo node level changes",             // CONTROL_NODE_LEVEL_REDO
+    "back to parent level",                // CONTROL_PARENT_BACK
+    "back to root level",                  // CONTROL_ROOT_BACK
+    "exit program"                         // CONTROL_PROGRAM_QUIT
   }}};
 
   mt::UNORMAP_STR<std::string>
@@ -585,7 +586,8 @@ namespace cli_menu {
     mt::CR_STR resetDataThisTerm,
     mt::CR_STR resetDataDescendantsTerm,
     mt::CR_STR copyOutputTerm,
-    mt::CR_STR pasteInputTerm,
+    mt::CR_STR pasteUnslicedInputTerm,
+    mt::CR_STR pasteSlicedInputTerm,
     mt::CR_STR nodeLevelUndoTerm,
     mt::CR_STR nodeLevelRedoTerm,
     mt::CR_STR parentBackTerm,
@@ -617,7 +619,8 @@ namespace cli_menu {
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_DATA_THIS] = resetDataThisTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_DATA_DESCENDANTS] = resetDataDescendantsTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_COPY_OUTPUT] = copyOutputTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PASTE_INPUT] = pasteInputTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PASTE_UNSLICED_INPUT] = pasteUnslicedInputTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PASTE_SLICED_INPUT] = pasteSlicedInputTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NODE_LEVEL_UNDO] = nodeLevelUndoTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NODE_LEVEL_REDO] = nodeLevelRedoTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PARENT_BACK] = parentBackTerm;

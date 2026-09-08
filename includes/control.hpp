@@ -41,7 +41,8 @@ namespace cli_menu {
       {":x",   ""}, // CONTROL_RESET_DATA_THIS
       {":X",   ""}, // CONTROL_RESET_DATA_DESCENDANTS
       {":c", ":C"}, // CONTROL_COPY_OUTPUT
-      {":p", ":P"}, // CONTROL_PASTE_INPUT
+      {":p",   ""}, // CONTROL_PASTE_UNSLICED_INPUT
+      {":P",   ""}, // CONTROL_PASTE_SLICED_INPUT
       {":z", ":Z"}, // CONTROL_NODE_LEVEL_UNDO
       {":y", ":Y"}, // CONTROL_NODE_LEVEL_REDO
       {":b",   ""}, // CONTROL_PARENT_BACK
@@ -83,7 +84,8 @@ namespace cli_menu {
     static bool resetDataThisTest(mt::CR_STR rawstr);
     static bool resetDataDescendantsTest(mt::CR_STR rawstr);
     static bool copyOutputTest(mt::CR_STR rawstr);
-    static bool pasteInputTest(mt::CR_STR rawstr);
+    static bool pasteUnslicedInputTest(mt::CR_STR rawstr);
+    static bool pasteSlicedInputTest(mt::CR_STR rawstr);
     static bool nodeLevelUndoTest(mt::CR_STR rawstr);
     static bool nodeLevelRedoTest(mt::CR_STR rawstr);
     static bool parentBackTest(mt::CR_STR rawstr);

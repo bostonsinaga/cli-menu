@@ -87,7 +87,8 @@ namespace cli_menu {
     CONTROL_RESET_DATA_THIS,
     CONTROL_RESET_DATA_DESCENDANTS,
     CONTROL_COPY_OUTPUT,
-    CONTROL_PASTE_INPUT,
+    CONTROL_PASTE_UNSLICED_INPUT,
+    CONTROL_PASTE_SLICED_INPUT,
     CONTROL_NODE_LEVEL_UNDO,
     CONTROL_NODE_LEVEL_REDO,
     CONTROL_PARENT_BACK,
@@ -111,7 +112,7 @@ namespace cli_menu {
   };
 
   constexpr int SENTENCE_TOTAL = 43;
-  constexpr int CONTROL_TOTAL = 31;
+  constexpr int CONTROL_TOTAL = 32;
   constexpr int PARAMETER_TYPE_TOTAL = 3;
   constexpr int PROGRAM_LABEL_TOTAL = 3;
   constexpr int PRESET_KEYWORD_TOTAL = 5;
@@ -324,7 +325,8 @@ namespace cli_menu {
         mt::CR_STR resetDataThisTerm,
         mt::CR_STR resetDataDescendantsTerm,
         mt::CR_STR copyOutputTerm,
-        mt::CR_STR pasteInputTerm,
+        mt::CR_STR pasteUnslicedInputTerm,
+        mt::CR_STR pasteSlicedInputTerm,
         mt::CR_STR nodeLevelUndoTerm,
         mt::CR_STR nodeLevelRedoTerm,
         mt::CR_STR parentBackTerm,

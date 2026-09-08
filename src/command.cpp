@@ -81,7 +81,7 @@ namespace cli_menu {
       if (firstChild || firstNeighbor) {
 
         // push arguments to 'Data::unormap::comvec'
-        if (!argvraws.empty()) strargv(argvraws);
+        if (!argvraws.empty()) strargv(argvraws, true);
         Command::raws.pop_back();
 
         // pseudo-child callbacks and program ends at initial match
@@ -109,7 +109,7 @@ namespace cli_menu {
 
           // the required boolean automatically has value 'true'
           if (required.first && stringifiedTypeIndex == STRINGIFIED_TYPE_INPUT_BOOLEAN) {
-            strargv({"1"});
+            strargv({"1"}, true);
           }
 
           if (firstChild) return firstChild->match();
@@ -123,7 +123,7 @@ namespace cli_menu {
     }
 
     // push arguments to 'Data::unormap::comvec'
-    if (!argvraws.empty()) strargv(argvraws);
+    if (!argvraws.empty()) strargv(argvraws, true);
 
     // uncompleted required this
     if (required.first) {
@@ -315,9 +315,14 @@ namespace cli_menu {
       else if (Control::copyOutputTest(rawstr)) {
         clipboardOutputCopy();
       }
-      // CLIPBOARD PASTE INPUT
-      else if (Control::pasteInputTest(rawstr)) {
-        if (editing) clipboardInputPaste();
+      // CLIPBOARD UNSLICED PASTE INPUT
+      else if (Control::pasteUnslicedInputTest(rawstr)) {
+        if (editing) clipboardInputPaste(false);
+        else Langu::ageMessage::printResponse(SENTENCE_FORBIDDEN_HIDDEN_PASTE);
+      }
+      // CLIPBOARD SLICED PASTE INPUT
+      else if (Control::pasteSlicedInputTest(rawstr)) {
+        if (editing) clipboardInputPaste(true);
         else Langu::ageMessage::printResponse(SENTENCE_FORBIDDEN_HIDDEN_PASTE);
       }
       // NODE LEVEL UNDO
@@ -347,7 +352,7 @@ namespace cli_menu {
       }
       // WILD VALUE
       else {
-        if (editing) strargv({rawstr});
+        if (editing) strargv({rawstr}, true);
         else { // selection (match in dialog)
           Command *lastCom = goDown(rawstr);
           if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;

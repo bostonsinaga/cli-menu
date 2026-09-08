@@ -140,8 +140,12 @@ namespace cli_menu {
     return whitespacesCheck(rawstr) == CONTROL_COPY_OUTPUT;
   }
 
-  bool Control::pasteInputTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_PASTE_INPUT;
+  bool Control::pasteUnslicedInputTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_PASTE_UNSLICED_INPUT;
+  }
+
+  bool Control::pasteSlicedInputTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_PASTE_SLICED_INPUT;
   }
 
   bool Control::nodeLevelUndoTest(mt::CR_STR rawstr) {
@@ -175,10 +179,10 @@ namespace cli_menu {
       resetInputThisTest(rawstr) || resetInputDescendantsTest(rawstr) ||
       resetOutputThisTest(rawstr) || resetOutputDescendantsTest(rawstr) ||
       resetDataThisTest(rawstr) || resetDataDescendantsTest(rawstr) ||
-      copyOutputTest(rawstr) || pasteInputTest(rawstr) ||
+      pasteUnslicedInputTest(rawstr) || pasteSlicedInputTest(rawstr) ||
       nodeLevelUndoTest(rawstr) || nodeLevelRedoTest(rawstr) ||
       parentBackTest(rawstr) || rootBackTest(rawstr) ||
-      programQuitTest(rawstr);
+      copyOutputTest(rawstr) || programQuitTest(rawstr);
   }
 
   void Control::printAbbreviations(

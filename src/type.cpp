@@ -7,8 +7,8 @@ namespace cli_menu {
 
   /** PARAMETER */
 
-  void Parameter::clipboardInputPaste() {
-    strargv({Clipboard::pasteText()});
+  void Parameter::clipboardInputPaste(mt::CR_BOL sliced) {
+    strargv({Clipboard::pasteText()}, sliced);
   }
 
   void Parameter::clipboardOutputCopy() {
@@ -229,13 +229,14 @@ namespace cli_menu {
     xresetInput(withMessage);
   }
 
-  void Word::strargv(mt::CR_VEC_STR rawstrs) {
+  void Word::strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) {
     mt::VEC_STR vecstr;
 
     // strings slicing in vector
     for (mt::CR_STR str : rawstrs) {
       mt_uti::VecTool<std::string>::concatCopy(
-        vecstr, mt_uti::StrTool::whitespaceSliceExceptQuotes(str)
+        vecstr, sliced ?
+        mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
       );
     }
 
@@ -296,14 +297,15 @@ namespace cli_menu {
     xresetInput(withMessage);
   }
 
-  void Number::strargv(mt::CR_VEC_STR rawstrs) {
+  void Number::strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) {
     mt::VEC_DBL numbers[2];
     mt::VEC_STR vecstr;
 
     // strings slicing in vector
     for (mt::CR_STR str : rawstrs) {
       mt_uti::VecTool<std::string>::concatCopy(
-        vecstr, mt_uti::StrTool::whitespaceSliceExceptQuotes(str)
+        vecstr, sliced ?
+        mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
       );
     }
 
@@ -383,7 +385,7 @@ namespace cli_menu {
     xresetInput(withMessage);
   }
 
-  void Boolean::strargv(mt::CR_VEC_STR rawstrs) {
+  void Boolean::strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) {
     mt::VEC_BOL conditions;
     mt_uti::BOOLEANIZER_CODE bolcode;
     mt::VEC_STR vecstr;
@@ -391,7 +393,8 @@ namespace cli_menu {
     // strings slicing in vector
     for (mt::CR_STR str : rawstrs) {
       mt_uti::VecTool<std::string>::concatCopy(
-        vecstr, mt_uti::StrTool::whitespaceSliceExceptQuotes(str)
+        vecstr, sliced ?
+        mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
       );
     }
 
