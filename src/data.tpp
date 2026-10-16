@@ -275,7 +275,7 @@ namespace cli_menu {
       isSelected = i == unormap.comvec[comkey].first;
 
       // combining the members into a string
-      text += Color::getString(
+      text += Colorize::getString(
         vecstr[i] + separator,
         Console::messageColors[conlorSet[isSelected]]
       );
@@ -298,7 +298,7 @@ namespace cli_menu {
       if (use<T>().comvec[comkey].second.empty()) {
         index = 1;
 
-        text += Color::getString(
+        text += Colorize::getString(
           "...\n", Console::messageColors[CONLOR_TITLE]
         );
       }

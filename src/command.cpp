@@ -707,10 +707,10 @@ namespace cli_menu {
     );
 
     // select indicator
-    if (required.first) coloredIndicator = Color::getString(
+    if (required.first) coloredIndicator = Colorize::getString(
       Command::requiredIndicator, Console::messageColors[CONLOR_HIGHLIGHT]
     );
-    else if (filled) coloredIndicator = Color::getString(
+    else if (filled) coloredIndicator = Colorize::getString(
       Command::filledIndicator, Console::messageColors[CONLOR_CORRECT]
     );
 

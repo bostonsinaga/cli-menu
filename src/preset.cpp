@@ -312,14 +312,14 @@ namespace cli_menu {
     );
   }
 
-  Color Preset::ColorSet::highlights[COLOR_TOTAL] = {
-    Color::set[WHITE], Color::set[WHITE], Color::set[WHITE], Color::set[WHITE], Color::set[GRAY],
-    Color::set[GRAY], Color::set[WHITE], Color::set[WHITE], Color::set[GRAY], Color::set[WHITE],
-    Color::set[WHITE], Color::set[WHITE], Color::set[WHITE], Color::set[GRAY], Color::set[GRAY],
-    Color::set[GRAY], Color::set[WHITE], Color::set[WHITE], Color::set[WHITE], Color::set[WHITE],
-    Color::set[WHITE], Color::set[WHITE], Color::set[GRAY], Color::set[WHITE], Color::set[WHITE],
-    Color::set[WHITE], Color::set[WHITE], Color::set[GRAY], Color::set[GRAY], Color::set[WHITE],
-    Color::set[GRAY], Color::set[WHITE], Color::set[GRAY], Color::set[GRAY], Color::set[GRAY]
+  Color Preset::ColorSet::highlights[COLORS_TOTAL] = {
+    COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[GRAY],
+    COLORS_SET[GRAY], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[GRAY], COLORS_SET[WHITE],
+    COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[GRAY], COLORS_SET[GRAY],
+    COLORS_SET[GRAY], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[WHITE],
+    COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[GRAY], COLORS_SET[WHITE], COLORS_SET[WHITE],
+    COLORS_SET[WHITE], COLORS_SET[WHITE], COLORS_SET[GRAY], COLORS_SET[GRAY], COLORS_SET[WHITE],
+    COLORS_SET[GRAY], COLORS_SET[WHITE], COLORS_SET[GRAY], COLORS_SET[GRAY], COLORS_SET[GRAY]
   };
 
   mt::PAIR2<std::string, size_t> Preset::ColorSet::stringify(
@@ -333,40 +333,40 @@ namespace cli_menu {
     str += std::to_string(foreground.getB()) + getSpacing();
 
     return {
-      Color::getString(str, foreground, background),
+      Colorize::getString(str, foreground, background),
       str.length()
     };
   }
 
   void Preset::ColorSet::print() {
-    mt::PAIR2<std::string, size_t> rgbnames[COLOR_TOTAL];
+    mt::PAIR2<std::string, size_t> rgbNames[COLORS_TOTAL];
     size_t longest = 0;
 
     // find longest name with its RGB value
-    for (int i = 0; i < COLOR_TOTAL; i++) {
-      rgbnames[i] = stringify(static_cast<COLOR_CODE>(i), Color::set[i], highlights[i]);
-      if (longest < rgbnames[i].second) longest = rgbnames[i].second;
+    for (int i = 0; i < COLORS_TOTAL; i++) {
+      rgbNames[i] = stringify(static_cast<COLOR_CODE>(i), COLORS_SET[i], highlights[i]);
+      if (longest < rgbNames[i].second) longest = rgbNames[i].second;
     }
 
     // print title
     std::string title = getSpacing() + Langu::ageColorSet::getTitle() + ':' + getSpacing();
 
     Console::logUnderlineString(
-      title, Color::set[WHITE], Color::set[GRAY]
+      title, COLORS_SET[WHITE], COLORS_SET[GRAY]
     );
 
     Console::logUnderlineString(
       std::string(longest - title.length(), ' ') + '\n',
-      Color::set[WHITE], Color::set[GRAY]
+      COLORS_SET[WHITE], COLORS_SET[GRAY]
     );
 
     // print colored spaces with vertical alignment
-    for (int i = 0; i < COLOR_TOTAL; i++) {
-      std::cout << rgbnames[i].first;
+    for (int i = 0; i < COLORS_TOTAL; i++) {
+      std::cout << rgbNames[i].first;
 
       Console::logString(
-        std::string(longest - rgbnames[i].second, ' '),
-        Color::set[i], highlights[i]
+        std::string(longest - rgbNames[i].second, ' '),
+        COLORS_SET[i], highlights[i]
       );
 
       std::cout << std::endl;

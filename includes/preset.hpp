@@ -93,7 +93,7 @@ namespace cli_menu {
       inline static int spacing = 1;
 
     private:
-      static Color highlights[COLOR_TOTAL];
+      static Color highlights[COLORS_TOTAL];
 
       static mt::PAIR2<std::string, size_t> stringify(
         const COLOR_CODE &code,

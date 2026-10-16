@@ -5,75 +5,7 @@
 
 namespace cli_menu {
 
-  Color Color::set[COLOR_TOTAL] = {
-    {0, 127, 255},    // AZURE
-    {0, 0, 0},        // BLACK
-    {0, 0, 255},      // BLUE
-    {165, 42, 42},    // BROWN
-    {255, 255, 153},  // CANARY
-    {127, 255, 0},    // CHARTREUSE
-    {210, 105, 30},   // CHOCOLATE
-    {220, 20, 60},    // CRIMSON
-    {0, 255, 255},    // CYAN
-    {34, 139, 34},    // FOREST_GREEN
-    {255, 215, 0},    // GOLD
-    {128, 128, 128},  // GRAY
-    {0, 255, 0},      // GREEN
-    {173, 216, 230},  // LIGHT_BLUE
-    {144, 238, 144},  // LIGHT_GREEN
-    {191, 255, 0},    // LIME
-    {255, 0, 255},    // MAGENTA
-    {128, 0, 0},      // MAROON
-    {62, 180, 137},   // MINT
-    {0, 0, 128},      // NAVY_BLUE
-    {128, 128, 0},    // OLIVE
-    {255, 165, 0},    // ORANGE
-    {255, 192, 203},  // PINK
-    {128, 0, 128},    // PURPLE
-    {255, 0, 0},      // RED
-    {0, 95, 223},     // ROYAL_BLUE
-    {255, 140, 105},  // SALMON
-    {192, 192, 192},  // SILVER
-    {135, 206, 235},  // SKY_BLUE
-    {0, 128, 128},    // TEAL
-    {238, 130, 238},  // VIOLET
-    {100, 84, 82},    // WENGE
-    {245, 222, 179},  // WHEAT
-    {255, 255, 255},  // WHITE
-    {255, 255, 0}     // YELLOW
-  };
-
-  const std::string
-    Color::antidote = "\x1b[0m",
-    Color::italic = "\x1b[3m",
-    Color::underline = "\x1b[4m";
-
-  Color::Color(
-    mt::CR_SZ r_in,
-    mt::CR_SZ g_in,
-    mt::CR_SZ b_in
-  ) {
-    unset = false;
-    r = r_in % 256;
-    g = g_in % 256;
-    b = b_in % 256;
-  }
-
-  bool Color::operator=(mt::CR<Color> comparison) const {
-    return (this == &comparison || (
-      unset == comparison.unset &&
-      r == comparison.r &&
-      g == comparison.g &&
-      b == comparison.b
-    ));
-  }
-
-  void Color::setUnset() {
-    r = 0; g = 0; b = 0;
-    unset = true;
-  }
-
-  std::string Color::correctNewlines(
+  std::string Colorize::correctNewlines(
     std::string &text,
     mt::CR_STR escapeCode
   ) {
@@ -161,18 +93,18 @@ namespace cli_menu {
       + text + antidote + newlines[1];
   }
 
-  std::string Color::getEscapeCode(
+  std::string Colorize::getEscapeCode(
     mt::CR_STR styleEscapeCode,
     mt::CR<Color> foreground,
     mt::CR_BOL mEnd
   ) {
     std::string code = styleEscapeCode;
 
-    if (!foreground.unset) {
+    if (!foreground.isUnset()) {
       code += "\x1B[38;2;"
-        + std::to_string(foreground.r) + ";"
-        + std::to_string(foreground.g) + ";" 
-        + std::to_string(foreground.b);
+        + std::to_string(foreground.getR()) + ";"
+        + std::to_string(foreground.getG()) + ";" 
+        + std::to_string(foreground.getB());
 
       if (mEnd) code += "m";
     }
@@ -180,7 +112,7 @@ namespace cli_menu {
     return code;
   }
 
-  std::string Color::getEscapeCode(
+  std::string Colorize::getEscapeCode(
     mt::CR_STR styleEscapeCode,
     mt::CR<Color> foreground,
     mt::CR<Color> background
@@ -189,11 +121,11 @@ namespace cli_menu {
       styleEscapeCode, foreground, false
     );
 
-    if (!background.unset) {
+    if (!background.isUnset()) {
       code += ";48;2;"
-        + std::to_string(background.r) + ";"
-        + std::to_string(background.g) + ";" 
-        + std::to_string(background.b) + "m";
+        + std::to_string(background.getR()) + ";"
+        + std::to_string(background.getG()) + ";" 
+        + std::to_string(background.getB()) + "m";
     }
     else code += "m";
 
@@ -202,39 +134,39 @@ namespace cli_menu {
 
   /** OPENED STRINGS */
 
-  std::string Color::start(
+  std::string Colorize::start(
     mt::CR<Color> foreground
   ) {
     return getEscapeCode("", foreground, true);
   }
 
-  std::string Color::start(
+  std::string Colorize::start(
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
     return getEscapeCode("", foreground, background);
   }
 
-  std::string Color::startItalic(
+  std::string Colorize::startItalic(
     mt::CR<Color> foreground
   ) {
     return getEscapeCode(italic, foreground, true);
   }
 
-  std::string Color::startItalic(
+  std::string Colorize::startItalic(
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
     return getEscapeCode(italic, foreground, background);
   }
 
-  std::string Color::startUnderline(
+  std::string Colorize::startUnderline(
     mt::CR<Color> foreground
   ) {
     return getEscapeCode(underline, foreground, true);
   }
 
-  std::string Color::startUnderline(
+  std::string Colorize::startUnderline(
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
@@ -243,7 +175,7 @@ namespace cli_menu {
 
   /** CLOSED STRINGS */
 
-  std::string Color::getString(
+  std::string Colorize::getString(
     std::string &text,
     mt::CR_STR styleEscapeCode,
     mt::CR<Color> foreground
@@ -254,7 +186,7 @@ namespace cli_menu {
     );
   }
 
-  std::string Color::getString(
+  std::string Colorize::getString(
     std::string &text,
     mt::CR_STR styleEscapeCode,
     mt::CR<Color> foreground,
@@ -266,14 +198,14 @@ namespace cli_menu {
     );
   }
 
-  std::string Color::getString(
+  std::string Colorize::getString(
     std::string text,
     mt::CR<Color> foreground
   ) {
     return getString(text, "", foreground);
   }
 
-  std::string Color::getString(
+  std::string Colorize::getString(
     std::string text,
     mt::CR<Color> foreground,
     mt::CR<Color> background
@@ -281,20 +213,20 @@ namespace cli_menu {
     return getString(text, "", foreground, background);
   }
 
-  std::string Color::getItalicString(
+  std::string Colorize::getItalicString(
     std::string text
   ) {
     return correctNewlines(text, italic);
   }
 
-  std::string Color::getItalicString(
+  std::string Colorize::getItalicString(
     std::string text,
     mt::CR<Color> foreground
   ) {
     return getString(text, italic, foreground);
   }
 
-  std::string Color::getItalicString(
+  std::string Colorize::getItalicString(
     std::string text,
     mt::CR<Color> foreground,
     mt::CR<Color> background
@@ -304,20 +236,20 @@ namespace cli_menu {
     );
   }
 
-  std::string Color::getUnderlineString(
+  std::string Colorize::getUnderlineString(
     std::string text
   ) {
     return correctNewlines(text, underline);
   }
 
-  std::string Color::getUnderlineString(
+  std::string Colorize::getUnderlineString(
     std::string text,
     mt::CR<Color> foreground
   ) {
     return getString(text, underline, foreground);
   }
 
-  std::string Color::getUnderlineString(
+  std::string Colorize::getUnderlineString(
     std::string text,
     mt::CR<Color> foreground,
     mt::CR<Color> background

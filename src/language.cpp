@@ -406,7 +406,7 @@ namespace cli_menu {
     Langu::xManager::defaultISOCode, "PRESET COLORS"
   }};
 
-  mt::UNORMAP_STR<mt::ARR_STR<COLOR_TOTAL>> Langu::xColorSet::names = {{ Langu::xManager::defaultISOCode, {
+  mt::UNORMAP_STR<mt::ARR_STR<COLORS_TOTAL>> Langu::xColorSet::names = {{ Langu::xManager::defaultISOCode, {
     "AZURE", "BLACK", "BLUE", "BROWN", "CANARY",
     "CHARTREUSE", "CHOCOLATE", "CRIMSON", "CYAN", "FOREST_GREEN",
     "GOLD", "GRAY", "GREEN", "LIGHT_BLUE", "LIGHT_GREEN",

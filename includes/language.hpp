@@ -136,7 +136,7 @@ namespace cli_menu {
 
     struct xColorSet {
       static mt::UNORMAP_STR<std::string> title;
-      static mt::UNORMAP_STR<mt::ARR_STR<COLOR_TOTAL>> names;
+      static mt::UNORMAP_STR<mt::ARR_STR<COLORS_TOTAL>> names;
     };
 
     struct xControl {

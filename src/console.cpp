@@ -6,21 +6,21 @@
 namespace cli_menu {
 
   Color Console::messageColors[Console::totalStatus] = {
-    Color::set[RED],      // CONLOR_ERROR
-    Color::set[YELLOW],   // CONLOR_WARNING
-    Color::set[CYAN],     // CONLOR_HINT
-    Color::set[CYAN],     // CONLOR_TITLE
-    Color::set[AZURE],    // CONLOR_DESCRIPTION
-    Color::set[SKY_BLUE], // CONLOR_LIST
-    Color::set[PINK],     // CONLOR_HIGHLIGHT
-    Color::set[GREEN],    // CONLOR_CORRECT
-    Color::set[ORANGE]    // CONLOR_CANCEL
+    COLORS_SET[RED],      // CONLOR_ERROR
+    COLORS_SET[YELLOW],   // CONLOR_WARNING
+    COLORS_SET[CYAN],     // CONLOR_HINT
+    COLORS_SET[CYAN],     // CONLOR_TITLE
+    COLORS_SET[AZURE],    // CONLOR_DESCRIPTION
+    COLORS_SET[SKY_BLUE], // CONLOR_LIST
+    COLORS_SET[PINK],     // CONLOR_HIGHLIGHT
+    COLORS_SET[GREEN],    // CONLOR_CORRECT
+    COLORS_SET[ORANGE]    // CONLOR_CANCEL
   };
 
-  Color Console::boundaryModifyColor = Color::set[WHITE],
-    Console::boundarySelectionColor = Color::set[SILVER],
-    Console::boxModifyColors[2] = {Color::set[WHITE], Color::set[MINT]},
-    Console::boxSelectionColors[2] = {Color::set[WHITE], Color::set[TEAL]};
+  Color Console::boundaryModifyColor = COLORS_SET[WHITE],
+    Console::boundarySelectionColor = COLORS_SET[SILVER],
+    Console::boxModifyColors[2] = {COLORS_SET[WHITE], COLORS_SET[MINT]},
+    Console::boxSelectionColors[2] = {COLORS_SET[WHITE], COLORS_SET[TEAL]};
 
   /** NORMAL */
 
@@ -28,7 +28,7 @@ namespace cli_menu {
     mt::CR_STR text,
     mt::CR<Color> foreground
   ) {
-    std::cout << Color::getString(
+    std::cout << Colorize::getString(
       text, foreground
     );
   }
@@ -38,7 +38,7 @@ namespace cli_menu {
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
-    std::cout << Color::getString(
+    std::cout << Colorize::getString(
       text, foreground, background
     );
   }
@@ -46,14 +46,14 @@ namespace cli_menu {
   /** ITALIC */
 
   void Console::logItalicString(mt::CR_STR text) {
-    std::cout << Color::getItalicString(text);
+    std::cout << Colorize::getItalicString(text);
   }
 
   void Console::logItalicString(
     mt::CR_STR text,
     mt::CR<Color> foreground
   ) {
-    std::cout << Color::getItalicString(
+    std::cout << Colorize::getItalicString(
       text, foreground
     );
   }
@@ -63,7 +63,7 @@ namespace cli_menu {
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
-    std::cout << Color::getItalicString(
+    std::cout << Colorize::getItalicString(
       text, foreground, background
     );
   }
@@ -71,14 +71,14 @@ namespace cli_menu {
   /** UNDERLINE */
 
   void Console::logUnderlineString(mt::CR_STR text) {
-    std::cout << Color::getUnderlineString(text);
+    std::cout << Colorize::getUnderlineString(text);
   }
 
   void Console::logUnderlineString(
     mt::CR_STR text,
     mt::CR<Color> foreground
   ) {
-    std::cout << Color::getUnderlineString(
+    std::cout << Colorize::getUnderlineString(
       text, foreground
     );
   }
@@ -88,7 +88,7 @@ namespace cli_menu {
     mt::CR<Color> foreground,
     mt::CR<Color> background
   ) {
-    std::cout << Color::getUnderlineString(
+    std::cout << Colorize::getUnderlineString(
       text, foreground, background
     );
   }
