@@ -5,38 +5,38 @@
 
 namespace cli_menu {
 
-  /** PARAMETER */
+  /** ANY PARAMETER */
 
-  class Word;
-  class Number;
-  class Boolean;
-
-  template <typename T>
-  concept ParameterType =
-    std::is_same_v<T, Word> ||
-    std::is_same_v<T, Number> ||
-    std::is_same_v<T, Boolean>;
-
+  template <class T, class U>
   class Parameter : public Command {
   protected:
     Parameter(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb
-    ) : Command(keyw, desc, calb) {
-      Data::registerTexts(this);
-    }
+      mt::CR_STR keyword_in,
+      mt::CR_STR description_in,
+      mt::CR<CODE_CALLBACK> calback_in
+    );
+
+    virtual void init();
 
     /** Input & Output Methods */
 
+    void resetRequiredFilled(mt::CR_BOL withMessage);
     void clipboardInputPaste(mt::CR_BOL sliced) override;
     void clipboardOutputCopy() override;
+    void selectInputDown() override;
+    void selectInputUp() override;
     void selectOutputDown() override;
     void selectOutputUp() override;
+    void printInput(mt::CR_BOL withDesignedSticked) override;
     void printOutput(mt::CR_BOL withDesignedSticked) override;
-    void xresetInput(mt::CR_BOL withMessage);
+    void resetInput(mt::CR_BOL withMessage) override;
     void resetOutput(mt::CR_BOL withMessage) override;
-    void xstrargv(mt::CR_SZ vecsz);
+    void xstrargv(mt::CR_VEC<T> invec);
+
+    void strargv(
+      mt::CR_VEC_STR rawstrs,
+      mt::CR_BOL sliced
+    ) override;
 
     void displayChildrenData(mt::CR_BOL inputOrOutput);
     void cleanDescendantData(mt::CR_BOL inputOrOutput);
@@ -66,28 +66,19 @@ namespace cli_menu {
      */
     void replaceExistingChildByKeyword(Command *newChild);
 
+    template <typename, typename>
+    friend class Parameter;
+
   public:
-    Parameter() = delete;
-    void destroy() override { Data::unregisterTexts(this); }
+    Data<T> input;
+    Data<U> output;
 
-    Word *addWord(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb = Command::defaultCallback,
-      mt::CR_BOL applyPresetHelpList = true
-    );
-
-    Number *addNumber(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb = Command::defaultCallback,
-      mt::CR_BOL applyPresetHelpList = true
-    );
-
-    Boolean *addBoolean(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb = Command::defaultCallback,
+    // add generated and returned parameter as this child
+    template <typename V, typename W>
+    Parameter<V, W> *add(
+      mt::CR_STR keyword_in,
+      mt::CR_STR description_in,
+      mt::CR<CODE_CALLBACK> calback_in = Command::defaultCallback,
       mt::CR_BOL applyPresetHelpList = true
     );
 
@@ -95,53 +86,7 @@ namespace cli_menu {
     void setPresetHelpList();
   };
 
-  /** WORD */
-
-  class Word : public Parameter {
-  protected:
-    void selectInputDown() override;
-    void selectInputUp() override;
-    void printInput(mt::CR_BOL withDesignedSticked) override;
-    void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
-
-    Word(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb
-    );
-
-    friend class Parameter;
-
-  public:
-    Word() = delete;
-    void destroy() override;
-  };
-
-  /** NUMBER */
-
-  class Number : public Parameter {
-  protected:
-    void selectInputDown() override;
-    void selectInputUp() override;
-    void printInput(mt::CR_BOL withDesignedSticked) override;    
-    void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
-
-    Number(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb
-    );
-
-    friend class Parameter;
-
-  public:
-    Number() = delete;
-    void destroy() override;
-  };
-
-  /** BOOLEAN */
+  /** BOOLEAN ADD-ON */
 
   enum BOOLEAN_INSTANT_QUESTION_CODE {
     BOOLEAN_INSTANT_QUESTION_NO,
@@ -149,25 +94,9 @@ namespace cli_menu {
     BOOLEAN_INSTANT_QUESTION_CANCELED
   };
 
-  class Boolean : public Parameter {
-  protected:
-    void selectInputDown() override;
-    void selectInputUp() override;
-    void printInput(mt::CR_BOL withDesignedSticked) override;
-    void resetInput(mt::CR_BOL withMessage) override;
-    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
-
-    Boolean(
-      mt::CR_STR keyw,
-      mt::CR_STR desc,
-      mt::CR<CODE_CALLBACK> calb
-    );
-
-    friend class Parameter;
-
+  class BooleanAddon final {
   public:
-    Boolean() = delete;
-    void destroy() override;
+    BooleanAddon() = delete;
 
     // extended booleanizer test with controllers accepted
     static mt_uti::BOOLEANIZER_CODE controllerTest(mt::CR_STR rawstr);
@@ -180,4 +109,5 @@ namespace cli_menu {
   };
 }
 
+#include "parameter.tpp"
 #endif // __CLI_MENU__TYPE_HPP__
