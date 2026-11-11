@@ -1,6 +1,6 @@
-void initRead(cm::Parameter *cli_log) {
+void initRead(cm::Program<bool, std::string> *cli_log) {
 
-  cm::Word *cli_read = cli_log->addWord(
+  cm::Parameter<std::string, std::string> *cli_read = cli_log->template add<std::string, std::string>(
     "read", "Read TXT file and display it to terminal"
   );
 

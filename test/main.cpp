@@ -6,7 +6,7 @@
 int main(int argc, char *argv[]) {
 
   // main menu
-  cm::Program<cm::Boolean> *cli_log = cm::Program<cm::Boolean>::create(
+  cm::Program<bool, std::string> *cli_log = cm::Program<bool, std::string>::create(
     "log",
     cm::ProgramAbout(
       "Logging set of IDs, names, and values",

@@ -39,15 +39,14 @@ namespace cli_menu {
     std::string stringify() const;
   };
 
-  template <ParameterType T>
-  class Program : public T {
-  private:
+  template <class T, class U>
+  class Program : public Parameter<T, U> {
+  protected:
     Program(
       mt::CR_STR keyword_in,
       const ProgramAbout &about_in,
       mt::CR<CODE_CALLBACK> callback_in
-    ) : T(keyword_in, "", callback_in)
-    {
+    ) : Parameter<T, U>(keyword_in, "", callback_in) {
       this->description = about_in.stringify();
       Preset::ColorSet::apply(this);
     }
@@ -56,9 +55,7 @@ namespace cli_menu {
     void printWelcome(Command *lastNode);
 
   public:
-    Program() = delete;
-
-    static Program *create(
+    static Program<T, U> *create(
       mt::CR_STR keyword_in,
       const ProgramAbout &about_in,
       mt::CR<CODE_CALLBACK> callback_in = Command::defaultCallback

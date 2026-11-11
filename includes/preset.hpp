@@ -1,7 +1,7 @@
 #ifndef __CLI_MENU__PRESET_HPP__
 #define __CLI_MENU__PRESET_HPP__
 
-#include "type.hpp"
+#include "parameter.hpp"
 
 namespace cli_menu {
 
@@ -11,21 +11,27 @@ namespace cli_menu {
     static void hide(Command *command);
 
   public:
-    // these are owned by all commands by default
-    static void applyHelp(Parameter *owner);
-    static void applyList(Parameter *owner);
+    /** These are owned by all commands by default */
 
+    template <typename T, typename U>
+    static void applyHelp(Parameter<T, U> *owner);
+
+    template <typename T, typename U>
+    static void applyList(Parameter<T, U> *owner);
+
+    /** File I/O Operations */
     class File final {
     private:
       // get multiple filenames from wildcard pattern
-      static void completePathWildcards(Command *command);
+      static void completePathWildcards(Parameter<std::string, std::string> *param);
 
       /**
        * Write output string into a text file.
        * Used as part of the 'applyTextOut..' callback.
        */
+      template <typename T>
       static COMMAND_CALLBACK_CODE useTextOut(
-        Command *owner,
+        Parameter<T, std::string> *owner,
         std::string filename
       );
 
@@ -33,8 +39,9 @@ namespace cli_menu {
       /**
        * Read text file with custom handler.
        */
+      template <typename T, typename U>
       static void applyCustomIn(
-        Parameter *owner,
+        Parameter<T, U> *owner,
         mt::CR_BOL isRequired,
         mt::CR<CODE_CALLBACK> callback
       );
@@ -46,16 +53,18 @@ namespace cli_menu {
        * If 'isRequired' is false and filename is not provided,
        * the callback will return true without displaying error message.
        */
+      template <typename T>
       static void applyTextIn(
-        Word *owner,
+        Parameter<std::string, T> *owner,
         mt::CR_BOL isRequired
       );
 
       /**
        * Write text file with custom handler.
        */
+      template <typename T, typename U>
       static void applyCustomOut(
-        Parameter *owner,
+        Parameter<T, U> *owner,
         mt::CR_BOL isRequired,
         mt::CR<CODE_CALLBACK> callback
       );
@@ -68,8 +77,9 @@ namespace cli_menu {
        * If still not provided, the program keyword will be used as the filename
        * with 'fileOutDefaultExtension' as its extension.
        */
+      template <typename T>
       static void applyTextOutFallback(
-        Parameter *owner,
+        Parameter<T, std::string> *owner,
         mt::CR_BOL isRequired
       );
 
@@ -81,7 +91,8 @@ namespace cli_menu {
        * 
        * The node will not be required.
        */
-      static void applyTextOutOptional(Parameter *owner);
+      template <typename T>
+      static void applyTextOutOptional(Parameter<T, std::string> *owner);
     };
 
     /**
@@ -109,9 +120,11 @@ namespace cli_menu {
 
     public:
       // this owned by a 'Program' by default
-      static void apply(Parameter *owner);
+      template <typename T, typename U>
+      static void apply(Parameter<T, U> *owner);
     };
   };
 }
 
+#include "preset.tpp"
 #endif // __CLI_MENU__PRESET_HPP__

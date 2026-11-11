@@ -1,10 +1,11 @@
-void initWrite(cm::Parameter *cli_log) {
+void initWrite(cm::Program<bool, std::string> *cli_log) {
 
-  cm::Word *cli_write = cli_log->addWord(
+  cm::Parameter<std::string, std::string> *cli_write = cli_log->template add<std::string, std::string>(
     "write",
     "Write input to a TXT file in 'logs' folder",
     [](cm::Command *current)->cm::COMMAND_CALLBACK_CODE {
-      cm::Data::copyInputToOutputWords(current);
+      cm::Parameter<std::string, std::string> *param = static_cast<cm::Parameter<std::string, std::string>*>(current);
+      param->output = param->input;
       return cm::COMMAND_CALLBACK_DONE;
     }
   );

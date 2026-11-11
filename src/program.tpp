@@ -3,48 +3,13 @@
 
 namespace cli_menu {
 
-  ProgramVersion::ProgramVersion(
-    mt::CR_INT major_in,
-    mt::CR_INT minor_in,
-    mt::CR_INT patch_in
-  ) {
-    major = major_in;
-    minor = minor_in;
-    patch = patch_in;
-  }
-
-  std::string ProgramVersion::stringify() const {
-    return std::to_string(major) + '.'
-    + std::to_string(minor) + '.'
-    + std::to_string(patch);
-  }
-
-  ProgramAbout::ProgramAbout(
-    mt::CR_STR description_in,
-    mt::CR_STR author_in,
-    mt::CR_STR url_in,
-    const ProgramVersion &version_in
-  ) {
-    description = description_in;
-    author = author_in;
-    url = url_in;
-    version = version_in;
-  }
-
-  std::string ProgramAbout::stringify() const {
-    return description + '\n'
-    + Langu::ageProgram::getLabel(PROGRAM_LABEL_VERSION) + ": " + version.stringify() + '\n'
-    + Langu::ageProgram::getLabel(PROGRAM_LABEL_AUTHOR) + ": " + author + '\n'
-    + Langu::ageProgram::getLabel(PROGRAM_LABEL_LINK) + ": " + url;
-  }
-
-  template <ParameterType T>
-  Program<T> *Program<T>::create(
+  template <typename T, typename U>
+  Program<T, U> *Program<T, U>::create(
     mt::CR_STR keyword_in,
     const ProgramAbout &about_in,
     mt::CR<CODE_CALLBACK> callback_in
   ) {
-    Program<T> *program = new Program<T>(
+    Program<T, U> *program = new Program<T, U>(
       keyword_in, about_in, callback_in
     );
 
@@ -52,8 +17,8 @@ namespace cli_menu {
     return program;
   }
 
-  template <ParameterType T>
-  void Program<T>::run(mt::CR_INT argc, char *argv[]) {
+  template <typename T, typename U>
+  void Program<T, U>::run(mt::CR_INT argc, char *argv[]) {
 
     // register signal handler for Ctrl+C (SIGINT)
     Control::registerInterruptedCtrlC();
@@ -68,7 +33,7 @@ namespace cli_menu {
 
     /** Start Recursion */
 
-    Command *lastNode = Program<T>::match();
+    Command *lastNode = Command::match();
 
     while (true) {
       if (lastNode->getStatusCode() == COMMAND_PSEUDO) {
@@ -100,8 +65,8 @@ namespace cli_menu {
     this->destroy();
   }
 
-  template <ParameterType T>
-  void Program<T>::printWelcome(Command *lastNode) {
+  template <typename T, typename U>
+  void Program<T, U>::printWelcome(Command *lastNode) {
     static bool displayed = false;
 
     if (!displayed && lastNode->isDialogued()) {

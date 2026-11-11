@@ -1,6 +1,6 @@
-void initFilter (cm::Parameter *cli_log) {
+void initFilter(cm::Program<bool, std::string> *cli_log) {
 
-  cm::Boolean *cli_filter = cli_log->addBoolean(
+  cm::Parameter<bool, std::string> *cli_filter = cli_log->template add<bool, std::string>(
     "filter",
     "Filter specific IDs, names, and values based on given string",
     [](cm::Command *current)->cm::COMMAND_CALLBACK_CODE {
