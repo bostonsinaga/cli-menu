@@ -714,17 +714,17 @@ namespace cli_menu {
 
   mt::UNORMAP_STR<mt::ARR_STR<PARAMETER_TYPE_TOTAL>>
   Langu::xParameter::stringifiedTypes = {{ Langu::xManager::defaultISOCode, {
-    "WORD", "NUMBER", "BOOLEAN"
+    "TEXT", "NUMBER", "BOOLEAN", "OBJECT"
   }}};
 
   void Langu::ageParameter::setStringifiedTypes(
-    mt::CR_STR wordStringifiedType,
+    mt::CR_STR textStringifiedType,
     mt::CR_STR numberStringifiedType,
     mt::CR_STR booleanStringifiedType
   ) {
     Langu::xParameter::stringifiedTypes
     [Langu::xManager::currentISOCode]
-    [STRINGIFIED_TYPE_INPUT_WORD] = wordStringifiedType;
+    [STRINGIFIED_TYPE_INPUT_TEXT] = textStringifiedType;
 
     Langu::xParameter::stringifiedTypes
     [Langu::xManager::currentISOCode]

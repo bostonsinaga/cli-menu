@@ -52,9 +52,10 @@ namespace cli_menu {
   };
 
   enum STRINGIFIED_TYPE_COMMAND_CODE {
-    STRINGIFIED_TYPE_INPUT_WORD,
+    STRINGIFIED_TYPE_INPUT_TEXT,
     STRINGIFIED_TYPE_INPUT_NUMBER,
-    STRINGIFIED_TYPE_INPUT_BOOLEAN
+    STRINGIFIED_TYPE_INPUT_BOOLEAN,
+    STRINGIFIED_TYPE_INPUT_OBJECT
   };
 
   /**
@@ -113,7 +114,7 @@ namespace cli_menu {
 
   constexpr int SENTENCE_TOTAL = 43;
   constexpr int CONTROL_TOTAL = 32;
-  constexpr int PARAMETER_TYPE_TOTAL = 3;
+  constexpr int PARAMETER_TYPE_TOTAL = 4;
   constexpr int PROGRAM_LABEL_TOTAL = 3;
   constexpr int PRESET_KEYWORD_TOTAL = 5;
 
@@ -363,7 +364,7 @@ namespace cli_menu {
 
     struct ageParameter {
       static void setStringifiedTypes(
-        mt::CR_STR wordStringifiedType,
+        mt::CR_STR textStringifiedType,
         mt::CR_STR numberStringifiedType,
         mt::CR_STR booleanStringifiedType
       );
