@@ -1,7 +1,6 @@
 #ifndef __CLI_MENU__COMMAND_HPP__
 #define __CLI_MENU__COMMAND_HPP__
 
-#include <stack>
 #include "clipboard.hpp"
 #include "control.hpp"
 #include "data.hpp"
@@ -40,11 +39,14 @@ namespace cli_menu {
 
   class Command : public mt_ds::GeneralTree {
   protected:
-    static CODE_CALLBACK defaultCallback;
+    inline static CODE_CALLBACK defaultCallback = [](Command *self)
+    ->COMMAND_CALLBACK_CODE {
+      return COMMAND_CALLBACK_DONE;
+    };
 
   private:
     int pseudosCount = 0;
-    static constexpr int totalCommandCodes = 6;
+    inline static constexpr int totalCommandCodes = 6;
 
     bool editing = true,
       pseudo = false,
@@ -112,7 +114,7 @@ namespace cli_menu {
     /** Undo & Redo */
 
     enum UNREDO_DIRECTION { UNREDO_BACKWARD, UNREDO_FORWARD };
-    inline static std::stack<Command*> unredos[2];
+    inline static mt::STK<Command*> unredos[2];
 
     void remember() { Command::unredos[UNREDO_BACKWARD].push(this); }
     Command *unredo(mt::CR<UNREDO_DIRECTION> dir);

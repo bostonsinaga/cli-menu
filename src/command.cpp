@@ -5,11 +5,6 @@
 
 namespace cli_menu {
 
-  CODE_CALLBACK Command::defaultCallback = [](Command *self)
-  ->COMMAND_CALLBACK_CODE {
-    return COMMAND_CALLBACK_DONE;
-  };
-
   Command::Command(
     mt::CR_STR keyword_in,
     mt::CR_STR description_in,
@@ -80,7 +75,7 @@ namespace cli_menu {
       // keyword is detected
       if (firstChild || firstNeighbor) {
 
-        // push arguments to 'Data::unormap::comvec'
+        // push arguments to 'Data::plural'
         if (!argvraws.empty()) strargv(argvraws, true);
         Command::raws.pop_back();
 
@@ -122,7 +117,7 @@ namespace cli_menu {
       }
     }
 
-    // push arguments to 'Data::unormap::comvec'
+    // push arguments to 'Data::plural'
     if (!argvraws.empty()) strargv(argvraws, true);
 
     // uncompleted required this
