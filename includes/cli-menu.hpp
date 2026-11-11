@@ -8,7 +8,7 @@
 #include "data.hpp"
 #include "clipboard.hpp"
 #include "command.hpp"
-#include "type.hpp"
+#include "parameter.hpp"
 #include "preset.hpp"
 #include "program.hpp"
 

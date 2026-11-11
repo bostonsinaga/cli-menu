@@ -5,8 +5,9 @@ set (SOURCES
   control.cpp
   clipboard.cpp
   command.cpp
-  type.cpp
+  parameter.cpp
   preset.cpp
+  program.cpp
 )
 
 add_library(${PROJECT_NAME} STATIC ${SOURCES})
