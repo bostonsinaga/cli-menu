@@ -35,22 +35,21 @@ namespace cli_menu {
     }
     else if constexpr (std::is_same_v<T, bool>) {
       // predefined boolean terms
-      mt::PAIR<mt::VEC_STR> terms = Langu::ageBooleanizer::getTerms();
+      mt::ARR<mt::VEC_STR, 2> boolTerms = Langu::ageBooleanizer::getTerms();
+      size_t termsIndex = BooleanAddon::OutputStringRepresentation::termsIndex;
+      std::string usedTerm[2] = {"0", "1"};
 
-      // stringified truthy
-      std::string trueTerm = "1";
-      if (!terms.first.empty()) trueTerm = terms.first[0];
-
-      // stringified falsy
-      std::string falseTerm = "0";
-      if (!terms.second.empty()) falseTerm = terms.second[0];
-
-      // select one of the stringified terms
-      for (int i = 0; i < plural.size(); i++) {
-        if (plural[i]) {
-          vecstr.push_back(trueTerm);
+      if (BooleanAddon::OutputStringRepresentation::active) {
+        for (int i = 0; i < 2; i++) {
+          if (!boolTerms[i].empty()) {
+            usedTerm[i] = boolTerms[i][termsIndex];
+          }
         }
-        else vecstr.push_back(falseTerm);
+      }
+
+      // select falsy or truthy
+      for (int i = 0; i < plural.size(); i++) {
+        vecstr.push_back(usedTerm[plural[i]]);
       }
     }
 

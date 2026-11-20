@@ -1,7 +1,7 @@
 #ifndef __CLI_MENU__DATA_HPP__
 #define __CLI_MENU__DATA_HPP__
 
-#include "language.hpp"
+#include "bool-addon.hpp"
 
 namespace cli_menu {
 
