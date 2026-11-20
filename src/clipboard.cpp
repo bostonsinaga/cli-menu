@@ -69,7 +69,9 @@ namespace cli_menu {
   /** Text Special */
 
   void Clipboard::copyText(std::string *strPtr) {
-    Clipboard::copy(CF_TEXT, strPtr, strPtr->length());
+    Clipboard::copy(CF_TEXT, strPtr,
+      (strPtr->length() + 1) * sizeof(std::string)
+    );
   }
 
   std::string Clipboard::pasteText() {
