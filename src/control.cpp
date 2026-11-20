@@ -234,8 +234,8 @@ namespace cli_menu {
       );
     }
 
-    // boolean terms
-    mt::CR_PAIR<mt::VEC_STR> boolTerms = Langu::ageBooleanizer::getTerms();
+    // predefined boolean terms
+    mt::CR_ARR<mt::VEC_STR, 2> boolTerms = Langu::ageBooleanizer::getTerms();
 
     // print sign
     std::function<void(mt::CR_CH)> printSign = [&](mt::CR_CH sign) {
@@ -259,9 +259,9 @@ namespace cli_menu {
 
     printSign('0');
 
-    for (int i = 0; i < boolTerms.second.size(); i++) {
+    for (int i = 0; i < boolTerms[0].size(); i++) {
       Console::logString(
-        boolTerms.second[i] + ' ',
+        boolTerms[0][i] + ' ',
         Console::messageColors[CONLOR_DESCRIPTION]
       );
     }
@@ -276,9 +276,9 @@ namespace cli_menu {
 
     printSign('1');
 
-    for (int i = 0; i < boolTerms.first.size(); i++) {
+    for (int i = 0; i < boolTerms[1].size(); i++) {
       Console::logString(
-        boolTerms.first[i] + ' ',
+        boolTerms[1][i] + ' ',
         Console::messageColors[CONLOR_DESCRIPTION]
       );
     }
