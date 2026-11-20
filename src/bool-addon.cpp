@@ -1,7 +1,7 @@
-#ifndef __CLI_MENU__TYPE_CPP__
-#define __CLI_MENU__TYPE_CPP__
+#ifndef __CLI_MENU__BOOL_ADDON_CPP__
+#define __CLI_MENU__BOOL_ADDON_CPP__
 
-#include "parameter.hpp"
+#include "bool-addon.hpp"
 
 namespace cli_menu {
 
@@ -83,4 +83,4 @@ namespace cli_menu {
   }
 }
 
-#endif // __CLI_MENU__TYPE_CPP__
+#endif // __CLI_MENU__BOOL_ADDON_CPP__

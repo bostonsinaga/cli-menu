@@ -9,23 +9,17 @@ namespace cli_menu {
     mt::CR_STR description_in,
     mt::CR<CODE_CALLBACK> calback_in
   ) : Command(keyword_in, description_in, calback_in) {
-    if constexpr (std::is_same_v<U, std::string>) {
-      /** Text String */
-      if constexpr (std::is_same_v<T, std::string>) {
-        hyphens = "-";
-        stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_TEXT;
-      }
-      /** Number String */
-      else if constexpr (std::is_same_v<T, double>) {
-        hyphens = "-";
-        stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_NUMBER;
-      }
-      /** Boolean String */
-      else if constexpr (std::is_same_v<T, bool>) {
-        hyphens = "--";
-        stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_BOOLEAN;
-      }
-      else init();
+    if constexpr (PARAM_BOOL<T>) {
+      hyphens = "--";
+      stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_BOOLEAN;
+    }
+    else if constexpr (PARAM_NUMBER<T>) {
+      hyphens = "-";
+      stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_NUMBER;
+    }
+    else if constexpr (PARAM_TEXT<T>) {
+      hyphens = "-";
+      stringifiedTypeIndex = STRINGIFIED_TYPE_INPUT_TEXT;
     }
     else init();
   }
@@ -38,15 +32,51 @@ namespace cli_menu {
 
   template <typename T, typename U>
   void Parameter<T, U>::clipboardInputPaste(mt::CR_BOL sliced) {
-    strargv({Clipboard::pasteText()}, sliced);
+    if constexpr (PARAM_BOOL<T> || PARAM_NUMBER<T> || PARAM_TEXT<T>) {
+      strargv({Clipboard::pasteText()}, sliced);
+    }
+  }
+
+  template <typename T, typename U>
+  bool Parameter<T, U>::hasOutput() {
+    if (output.plural.empty()) {
+      Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+      return false;
+    }
+    return true;
   }
 
   template <typename T, typename U>
   void Parameter<T, U>::clipboardOutputCopy() {
-    if (output.plural.empty()) {
-      Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+    if (hasOutput()) {
+      if constexpr (PARAM_BOOL<U>) {
+        if (BooleanAddon::OutputStringRepresentation::active) {
+
+          // predefined boolean terms
+          mt::ARR<mt::VEC_STR, 2> boolTerms = Langu::ageBooleanizer::getTerms();
+
+          if (!boolTerms.empty()) {
+            size_t termsIndex = BooleanAddon::OutputStringRepresentation::termsIndex;
+            outputStringRepresentation = boolTerms[output.selected()][termsIndex];
+          }
+          else outputStringRepresentation = std::to_string(output.selected());
+        }
+        else outputStringRepresentation = std::to_string(output.selected());
+
+        Clipboard::copyText(&outputStringRepresentation);
+      }
+      else if constexpr (PARAM_NUMBER<U>) {
+        outputStringRepresentation = std::to_string(output.selected());
+        Clipboard::copyText(&outputStringRepresentation);
+      }
+      else if constexpr (PARAM_CHAR<U>) {
+        outputStringRepresentation = output.selected();
+        Clipboard::copyText(&outputStringRepresentation);
+      }
+      else if constexpr (PARAM_STRING<U>) {
+        Clipboard::copyText(&output.selected());
+      }
     }
-    else Clipboard::copyText(&output.selected());
   }
 
   template <typename T, typename U>
@@ -163,80 +193,87 @@ namespace cli_menu {
     mt::CR_VEC_STR rawstrs,
     mt::CR_BOL sliced
   ) {
-    if constexpr (std::is_same_v<U, std::string>) {
-      /** Text String */
-      if constexpr (std::is_same_v<T, std::string>) {
-        mt::VEC_STR vecstr;
+    if constexpr (PARAM_BOOL<T>) {
+      mt::VEC_STR vecstr;
+      mt::VEC_BOL conditions;
+      mt_uti::BOOLEANIZER_CODE bolcode;
 
-        // strings slicing in vector
-        for (mt::CR_STR str : rawstrs) {
-          mt_uti::VecTool<std::string>::concatCopy(
-            vecstr, sliced ?
-            mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
-          );
-        }
-
-        xstrargv(vecstr);
+      // strings slicing in vector
+      for (mt::CR_STR str : rawstrs) {
+        mt_uti::VecTool<std::string>::concatCopy(
+          vecstr, sliced ?
+          mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
+        );
       }
-      /** Number String */
-      else if constexpr (std::is_same_v<T, double>) {
-        mt::VEC_DBL numbers[2];
-        mt::VEC_STR vecstr;
 
-        // strings slicing in vector
-        for (mt::CR_STR str : rawstrs) {
-          mt_uti::VecTool<std::string>::concatCopy(
-            vecstr, sliced ?
-            mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
-          );
+      // parse only booleans
+      for (mt::CR_STR str : vecstr) {
+        bolcode = BooleanAddon::controllerTest(str);
+
+        if (bolcode != mt_uti::BOOLEANIZER_OTHER) {
+          conditions.push_back(bolcode);
         }
+      }
 
-        // parse only numbers
-        for (mt::CR_STR str : vecstr) {
-          numbers[0] = mt_uti::Scanner::parseNumbers<double>(str);
+      xstrargv(conditions);
+    }
+    else if constexpr (PARAM_NUMBER<T>) {
+      mt::VEC<T> numbers[2];
+      mt::VEC_STR vecstr;
 
-          if (numbers[0].empty()) {
-            // forbidden controllers
-            if (Control::stringIsController(str)) {
-              Langu::ageMessage::printTemplateResponse(
-                SENTENCE_FORBIDDEN_CONTROLLER, {str}
-              );
-            }
-            // unknown value
-            else Langu::ageMessage::printTemplateResponse(
-              SENTENCE_UNKNOWN_VALUE, {Console::LimitedText::trim(str)}
+      // strings slicing in vector
+      for (mt::CR_STR str : rawstrs) {
+        mt_uti::VecTool<std::string>::concatCopy(
+          vecstr, sliced ?
+          mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
+        );
+      }
+
+      // parse only numbers
+      for (mt::CR_STR str : vecstr) {
+        numbers[0] = mt_uti::Scanner::parseNumbers<T>(str);
+
+        if (numbers[0].empty()) {
+          // forbidden controllers
+          if (Control::stringIsController(str)) {
+            Langu::ageMessage::printTemplateResponse(
+              SENTENCE_FORBIDDEN_CONTROLLER, {str}
             );
           }
-          else mt_uti::VecTool<double>::concatCut(numbers[1], numbers[0]);
-        }
-
-        xstrargv(numbers[1]);
-      }
-      /** Boolean String */
-      else if constexpr (std::is_same_v<T, bool>) {
-        mt::VEC_STR vecstr;
-        mt::VEC_BOL conditions;
-        mt_uti::BOOLEANIZER_CODE bolcode;
-
-        // strings slicing in vector
-        for (mt::CR_STR str : rawstrs) {
-          mt_uti::VecTool<std::string>::concatCopy(
-            vecstr, sliced ?
-            mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
+          // unknown value
+          else Langu::ageMessage::printTemplateResponse(
+            SENTENCE_UNKNOWN_VALUE, {Console::LimitedText::trim(str)}
           );
         }
-
-        // parse only booleans
-        for (mt::CR_STR str : vecstr) {
-          bolcode = BooleanAddon::controllerTest(str);
-
-          if (bolcode != mt_uti::BOOLEANIZER_OTHER) {
-            conditions.push_back(bolcode);
-          }
-        }
-
-        xstrargv(conditions);
+        else mt_uti::VecTool<T>::concatCut(numbers[1], numbers[0]);
       }
+
+      xstrargv(numbers[1]);
+    }
+    else if constexpr (PARAM_CHAR<T>) {
+      mt::VEC<T> vecch;
+
+      // chars slicing in vector
+      for (mt::CR_STR str : rawstrs) {
+        for (mt::CR_CH ch : str) {
+          vecch.push_back(ch);
+        }
+      }
+
+      xstrargv(vecch);
+    }
+    else if constexpr (PARAM_STRING<T>) {
+      mt::VEC<T> vecstr;
+
+      // strings slicing in vector
+      for (mt::CR_STR str : rawstrs) {
+        mt_uti::VecTool<T>::concatCopy(
+          vecstr, sliced ?
+          mt_uti::StrTool::whitespaceSliceExceptQuotes(str) : mt::VEC_STR(1, str)
+        );
+      }
+
+      xstrargv(vecstr);
     }
   }
 

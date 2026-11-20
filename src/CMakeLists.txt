@@ -2,10 +2,10 @@ set (SOURCES
   color.cpp
   console.cpp
   language.cpp
-  control.cpp
   clipboard.cpp
+  control.cpp
+  bool-addon.cpp
   command.cpp
-  parameter.cpp
   preset.cpp
   program.cpp
 )

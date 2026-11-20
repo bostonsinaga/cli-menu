@@ -5,11 +5,37 @@
 
 namespace cli_menu {
 
+  template <typename T>
+  concept PARAM_NUMBER =
+    std::is_same_v<T, int> || std::is_same_v<T, short> ||
+    std::is_same_v<T, long> || std::is_same_v<T, long long> ||
+    std::is_same_v<T, unsigned int> || std::is_same_v<T, unsigned short> ||
+    std::is_same_v<T, unsigned long> || std::is_same_v<T, unsigned long long> ||
+    std::is_same_v<T, float> || std::is_same_v<T, double> || std::is_same_v<T, long double>;
+
+  template <typename T>
+  concept PARAM_BOOL = std::is_same_v<T, bool>;
+
+  template <typename T>
+  concept PARAM_CHAR = std::is_same_v<T, char> || std::is_same_v<T, unsigned char>;
+
+  template <typename T>
+  concept PARAM_STRING = std::is_same_v<T, std::string>;
+
+  template <typename T>
+  concept PARAM_TEXT = PARAM_CHAR<T> || PARAM_STRING<T>;
+
   /** ANY PARAMETER */
 
   template <class T, class U>
   class Parameter : public Command {
   protected:
+    /**
+     * Usable for clipboard copy of non-string
+     * type into string version of it.
+     */
+    std::string outputStringRepresentation;
+
     Parameter(
       mt::CR_STR keyword_in,
       mt::CR_STR description_in,
@@ -20,6 +46,7 @@ namespace cli_menu {
 
     /** Input & Output Methods */
 
+    bool hasOutput();
     void resetRequiredFilled(mt::CR_BOL withMessage);
     void clipboardInputPaste(mt::CR_BOL sliced) override;
     void clipboardOutputCopy() override;
@@ -84,28 +111,6 @@ namespace cli_menu {
 
     // will be defined in 'preset.cpp'
     void setPresetHelpList();
-  };
-
-  /** BOOLEAN ADD-ON */
-
-  enum BOOLEAN_INSTANT_QUESTION_CODE {
-    BOOLEAN_INSTANT_QUESTION_NO,
-    BOOLEAN_INSTANT_QUESTION_YES,
-    BOOLEAN_INSTANT_QUESTION_CANCELED
-  };
-
-  class BooleanAddon final {
-  public:
-    BooleanAddon() = delete;
-
-    // extended booleanizer test with controllers accepted
-    static mt_uti::BOOLEANIZER_CODE controllerTest(mt::CR_STR rawstr);
-
-    // interface ask yes or no (cancelable)
-    static BOOLEAN_INSTANT_QUESTION_CODE instantQuestion(
-      const SENTENCE_CODE &responseCode,
-      mt::CR_STR replacementText
-    );
   };
 }
 
