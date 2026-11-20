@@ -358,7 +358,7 @@ namespace cli_menu {
       );
 
       static mt_uti::BOOLEANIZER_CODE test(mt::CR_STR raw);
-      static mt::PAIR<mt::VEC_STR> getTerms();
+      static mt::ARR<mt::VEC_STR, 2> getTerms();
       static std::string getYesOrNoLabel();
     };
 

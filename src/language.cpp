@@ -697,11 +697,11 @@ namespace cli_menu {
     );
   }
 
-  mt::PAIR<mt::VEC_STR> Langu::ageBooleanizer::getTerms() {
-    return std::make_pair(
-      Langu::xBooleanizer::object.getTrueTerms(Langu::xManager::currentISOCode),
-      Langu::xBooleanizer::object.getFalseTerms(Langu::xManager::currentISOCode)
-    );
+  mt::ARR<mt::VEC_STR, 2> Langu::ageBooleanizer::getTerms() {
+    return {
+      Langu::xBooleanizer::object.getFalseTerms(Langu::xManager::currentISOCode),
+      Langu::xBooleanizer::object.getTrueTerms(Langu::xManager::currentISOCode)
+    };
   }
 
   std::string Langu::ageBooleanizer::getYesOrNoLabel() {
