@@ -84,7 +84,7 @@ namespace cli_menu {
     if (output.select(1)) {
       Langu::ageMessage::printTemplateResponse(
         SENTENCE_SELECT_OUTPUT_DOWN,
-        {std::to_string(output.current())}
+        {std::to_string(output.order())}
       );
     }
     else Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
@@ -95,7 +95,7 @@ namespace cli_menu {
     if (output.select(-1)) {
       Langu::ageMessage::printTemplateResponse(
         SENTENCE_SELECT_OUTPUT_UP,
-        {std::to_string(output.current())}
+        {std::to_string(output.order())}
       );
     }
     else Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
@@ -127,7 +127,7 @@ namespace cli_menu {
     if (input.select(1)) {
       Langu::ageMessage::printTemplateResponse(
         SENTENCE_SELECT_INPUT_DOWN,
-        {std::to_string(input.current())}
+        {std::to_string(input.order())}
       );
     }
     else Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
@@ -138,7 +138,7 @@ namespace cli_menu {
     if (input.select(-1)) {
       Langu::ageMessage::printTemplateResponse(
         SENTENCE_SELECT_INPUT_UP,
-        {std::to_string(input.current())}
+        {std::to_string(input.order())}
       );
     }
     else Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
