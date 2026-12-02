@@ -56,6 +56,7 @@ namespace cli_menu {
       asInput = false,
       asOutput = false;
 
+    // current parsing phase code
     inline static COMMAND_PHASE_CODE phaseCode = COMMAND_PHASE_MATCH;
 
     // this code always set before moving to another command
@@ -203,6 +204,18 @@ namespace cli_menu {
     const std::string getKeyword() const { return keyword; }
     const std::string getDescription() const { return description; }
     const COMMAND_CODE getStatusCode() const { return statusCode; };
+
+    // return first found
+    Command *getChildByKeyword(
+      mt::CR_STR keySearch,
+      mt::CR<DIRECTION> direction = RIGHT
+    );
+
+    // find all commands that have keyword similar to search keywords
+    mt::UNORMAP_STR<mt::VEC<Command*>> getChildrenByKeywords(
+      mt::CR_VEC_STR keySearches,
+      mt::CR<DIRECTION> direction = RIGHT
+    );
 
     /**
      * Will not open dialog to complete the required.

@@ -795,6 +795,46 @@ namespace cli_menu {
     return found;
   }
 
+  Command *Command::getChildByKeyword(
+    mt::CR_STR keySearch,
+    mt::CR<DIRECTION> direction
+  ) {
+    if (getChildren()) {
+      return static_cast<Command*>(getChildren())
+      ->findEach([&](Command *current)->bool {
+        return current->keyword == keySearch;
+      }, direction);
+    }
+
+    return nullptr;
+  }
+
+  mt::UNORMAP_STR<mt::VEC<Command*>> Command::getChildrenByKeywords(
+    mt::CR_VEC_STR keySearches,
+    mt::CR<DIRECTION> direction
+  ) {
+    mt::UNORMAP_STR<mt::VEC<Command*>> unormapFound;
+
+    if (getChildren()) {
+      mt::UNORMAP_STR<mt::VEC<Command*>> unormapAll;
+
+      // map commands to similar names
+      getChildren()->forEach([&](LinkedList *current)->bool {
+        unormapAll[static_cast<Command*>(current)->keyword].push_back(
+          static_cast<Command*>(current)
+        );
+        return true;
+      }, direction);
+
+      // select only keypairs only with search strings
+      for (mt::CR_STR str : keySearches) {
+        unormapFound[str] = unormapAll[str];
+      }
+    }
+
+    return unormapFound;
+  }
+
   void Command::makePseudo() {
     if (getParent()) {
       pseudo = true;
