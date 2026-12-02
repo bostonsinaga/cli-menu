@@ -534,8 +534,8 @@ namespace cli_menu {
     "copy text from this output",          // CONTROL_COPY_OUTPUT
     "paste unsliced text into this input", // CONTROL_PASTE_UNSLICED_INPUT
     "paste sliced text into this input",   // CONTROL_PASTE_SLICED_INPUT
-    "undo node level changes",             // CONTROL_NODE_LEVEL_UNDO
-    "redo node level changes",             // CONTROL_NODE_LEVEL_REDO
+    "undo node step",                      // CONTROL_NODE_LEVEL_UNDO
+    "redo node step",                      // CONTROL_NODE_LEVEL_REDO
     "back to parent level",                // CONTROL_PARENT_BACK
     "back to root level",                  // CONTROL_ROOT_BACK
     "exit program"                         // CONTROL_PROGRAM_QUIT
