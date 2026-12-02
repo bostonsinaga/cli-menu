@@ -38,7 +38,7 @@ namespace cli_menu {
     );
 
     bool select(mt::CR_INT direction);
-    size_t current() const { return index; }
+    size_t order() const { return index; }
     T &selected() { return plural.empty() ? defval : plural[index]; }
 
     void willCroppedDisplay(mt::CR_BOL condition);
