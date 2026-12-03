@@ -133,6 +133,7 @@ namespace cli_menu {
       static mt::UNORMAP_STR<mt::ARR_STR<SENTENCE_TOTAL>> sentences;
       static CONLOR_CODE consoleCodes[SENTENCE_TOTAL];
       static mt::UNORMAP_STR<std::string> welcomeToString;
+      inline static std::string footnote;
     };
 
     struct xColorSet {
@@ -252,6 +253,9 @@ namespace cli_menu {
       );
 
       static std::string getWelcomeToString();
+      static std::string getFootnote();
+      static bool hasFootnote();
+      static void setFootnote(mt::CR_STR note);
     };
 
     struct ageColorSet {

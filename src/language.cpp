@@ -398,6 +398,20 @@ namespace cli_menu {
     return Langu::xMessage::welcomeToString[Langu::xManager::currentISOCode];
   }
 
+  std::string Langu::ageMessage::getFootnote() {
+    std::string note = Langu::xMessage::footnote;
+    Langu::xMessage::footnote = "";
+    return note;
+  }
+
+  bool Langu::ageMessage::hasFootnote() {
+    return !Langu::xMessage::footnote.empty();
+  }
+
+  void Langu::ageMessage::setFootnote(mt::CR_STR note) {
+    Langu::xMessage::footnote = note;
+  }
+
   //___________|
   // COLOR SET |
   //___________|

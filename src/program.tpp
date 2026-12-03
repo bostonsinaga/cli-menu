@@ -34,25 +34,39 @@ namespace cli_menu {
     /** Start Recursion */
 
     Command *lastNode = Command::match();
+    CONLOR_CODE footnoteConlor;
+    bool stopped = false;
 
     while (true) {
       if (lastNode->getStatusCode() == COMMAND_PSEUDO) {
-        break;
+        footnoteConlor = CONLOR_HINT;
+        stopped = true;
       }
       else if (lastNode->getStatusCode() == COMMAND_TERMINATED) {
         Langu::ageMessage::printResponse(SENTENCE_PROGRAM_TERMINATED);
-        break;
+        footnoteConlor = CONLOR_CANCEL;
+        stopped = true;
       }
       else if (lastNode->getStatusCode() == COMMAND_DONE) {
         printWelcome(lastNode);
+        footnoteConlor = CONLOR_CORRECT;
         Langu::ageMessage::printResponse(SENTENCE_PROGRAM_DONE);
       }
       else if (lastNode->getStatusCode() == COMMAND_CANCELED) {
+        footnoteConlor = CONLOR_CANCEL;
         Langu::ageMessage::printResponse(SENTENCE_PROGRAM_CANCELED);
       }
       else if (lastNode->getStatusCode() == COMMAND_ERROR) {
         printWelcome(lastNode);
+        footnoteConlor = CONLOR_ERROR;
         Langu::ageMessage::printResponse(SENTENCE_PROGRAM_ERROR);
+      }
+
+      if (stopped) break;
+
+      // print footnote
+      if (Langu::ageMessage::hasFootnote()) {
+        Console::logResponse(footnoteConlor, Langu::ageMessage::getFootnote());
       }
 
       // dialog continued to the last node
