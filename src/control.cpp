@@ -40,16 +40,15 @@ namespace cli_menu {
   }
 
   bool Control::commandHelpTest(mt::CR_STR rawstr) {
-    bool isEqual = whitespacesCheck(rawstr) == CONTROL_COMMAND_HELP;
-    return isEqual;
-  }
-
-  bool Control::controllerListTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_CONTROLLER_LIST;
+    return whitespacesCheck(rawstr) == CONTROL_COMMAND_HELP;
   }
 
   bool Control::childrenListTest(mt::CR_STR rawstr) {
     return whitespacesCheck(rawstr) == CONTROL_CHILDREN_LIST;
+  }
+
+  bool Control::controllerListTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_CONTROLLER_LIST;
   }
 
   bool Control::clearScreenTest(mt::CR_STR rawstr) {
@@ -64,6 +63,14 @@ namespace cli_menu {
     return whitespacesCheck(rawstr) == CONTROL_NEIGHBOR_PREVIOUS;
   }
 
+  bool Control::dataSelectUpTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_DATA_SELECT_UP;
+  }
+
+  bool Control::dataSelectDownTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_DATA_SELECT_DOWN;
+  }
+
   bool Control::childrenEnterTest(mt::CR_STR rawstr) {
     return whitespacesCheck(rawstr) == CONTROL_CHILDREN_ENTER;
   }
@@ -72,60 +79,32 @@ namespace cli_menu {
     return whitespacesCheck(rawstr) == CONTROL_CHILDREN_EXECUTE;
   }
 
-  bool Control::switchModifyTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SWITCH_MODIFICATION;
+  bool Control::switchToModifierTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_SWITCH_TO_MODIFIER;
   }
 
-  bool Control::switchSelectTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SWITCH_SELECTION;
+  bool Control::switchToSelectorTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_SWITCH_TO_SELECTOR;
   }
 
-  bool Control::selectInputDownTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SELECT_INPUT_DOWN;
+  bool Control::switchToInputTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_SWITCH_TO_INPUT;
   }
 
-  bool Control::selectInputUpTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SELECT_INPUT_UP;
+  bool Control::switchToOutputTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_SWITCH_TO_OUTPUT;
   }
 
-  bool Control::selectOutputDownTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SELECT_OUTPUT_DOWN;
+  bool Control::viewDataThisTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_VIEW_DATA_THIS;
   }
 
-  bool Control::selectOutputUpTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_SELECT_OUTPUT_UP;
+  bool Control::viewDataChildrenTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_VIEW_DATA_CHILDREN;
   }
 
-  bool Control::viewInputThisTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_VIEW_INPUT_THIS;
-  }
-
-  bool Control::viewInputChildrenTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_VIEW_INPUT_CHILDREN;
-  }
-
-  bool Control::viewOutputThisTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_VIEW_OUTPUT_THIS;
-  }
-
-  bool Control::viewOutputChildrenTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_VIEW_OUTPUT_CHILDREN;
-  }
-
-  bool Control::resetInputThisTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_RESET_INPUT_THIS;
-  }
-
-  bool Control::resetInputDescendantsTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_RESET_INPUT_DESCENDANTS;
-  }
-
-  bool Control::resetOutputThisTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_RESET_OUTPUT_THIS;
-  }
-
-  bool Control::resetOutputDescendantsTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_RESET_OUTPUT_DESCENDANTS;
+  bool Control::dropDataSelectedTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_DROP_DATA_SELECTED;
   }
 
   bool Control::resetDataThisTest(mt::CR_STR rawstr) {
@@ -156,33 +135,28 @@ namespace cli_menu {
     return whitespacesCheck(rawstr) == CONTROL_NODE_LEVEL_REDO;
   }
 
-  bool Control::parentBackTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_PARENT_BACK;
+  bool Control::backToParentTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_BACK_TO_PARENT;
   }
 
-  bool Control::rootBackTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_ROOT_BACK;
+  bool Control::backToRootTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_BACK_TO_ROOT;
   }
 
-  bool Control::programQuitTest(mt::CR_STR rawstr) {
-    return whitespacesCheck(rawstr) == CONTROL_PROGRAM_QUIT;
+  bool Control::quitProgramTest(mt::CR_STR rawstr) {
+    return whitespacesCheck(rawstr) == CONTROL_QUIT_PROGRAM;
   }
 
   bool Control::stringIsController(mt::CR_STR rawstr) {
-    return commandHelpTest(rawstr) || controllerListTest(rawstr) ||
-      childrenEnterTest(rawstr) || childrenExecuteTest(rawstr) ||
-      childrenListTest(rawstr) || clearScreenTest(rawstr) ||
-      neighborNextTest(rawstr) || neighborPreviousTest(rawstr) ||
-      switchModifyTest(rawstr) || switchSelectTest(rawstr) ||
-      viewInputThisTest(rawstr) || viewInputChildrenTest(rawstr) ||
-      viewOutputThisTest(rawstr) || viewOutputChildrenTest(rawstr) ||
-      resetInputThisTest(rawstr) || resetInputDescendantsTest(rawstr) ||
-      resetOutputThisTest(rawstr) || resetOutputDescendantsTest(rawstr) ||
-      resetDataThisTest(rawstr) || resetDataDescendantsTest(rawstr) ||
-      pasteUnslicedInputTest(rawstr) || pasteSlicedInputTest(rawstr) ||
-      nodeLevelUndoTest(rawstr) || nodeLevelRedoTest(rawstr) ||
-      parentBackTest(rawstr) || rootBackTest(rawstr) ||
-      copyOutputTest(rawstr) || programQuitTest(rawstr);
+    return commandHelpTest(rawstr) || childrenListTest(rawstr) || controllerListTest(rawstr)
+    || clearScreenTest(rawstr) || neighborNextTest(rawstr) || neighborPreviousTest(rawstr)
+    || dataSelectUpTest(rawstr) || dataSelectDownTest(rawstr) || childrenEnterTest(rawstr)
+    || childrenExecuteTest(rawstr) || switchToModifierTest(rawstr) || switchToSelectorTest(rawstr)
+    || switchToInputTest(rawstr) || switchToOutputTest(rawstr) || viewDataThisTest(rawstr)
+    || viewDataChildrenTest(rawstr) || dropDataSelectedTest(rawstr) || resetDataThisTest(rawstr)
+    || resetDataDescendantsTest(rawstr) || copyOutputTest(rawstr) || pasteUnslicedInputTest(rawstr)
+    || pasteSlicedInputTest(rawstr) || nodeLevelUndoTest(rawstr) || nodeLevelRedoTest(rawstr)
+    || backToParentTest(rawstr) || backToRootTest(rawstr) || quitProgramTest(rawstr);
   }
 
   void Control::printAbbreviations(
@@ -292,8 +266,9 @@ namespace cli_menu {
 
     // cancel terms
     printSign('X');
-    printCode(CONTROL_PARENT_BACK);
-    printCode(CONTROL_PROGRAM_QUIT);
+    printCode(CONTROL_BACK_TO_PARENT);
+    printCode(CONTROL_BACK_TO_ROOT);
+    printCode(CONTROL_QUIT_PROGRAM);
     std::cout << std::endl;
   }
 

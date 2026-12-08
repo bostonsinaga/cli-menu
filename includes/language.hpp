@@ -27,10 +27,14 @@ namespace cli_menu {
     SENTENCE_FORBIDDEN_HIDDEN_PASTE,
     SENTENCE_INTERRUPTION_DIALOG,
     SENTENCE_KEYWORD_NOT_FOUND,
-    SENTENCE_MODE_ALREADY_MODIFYING,
-    SENTENCE_MODE_ALREADY_SELECTING,
-    SENTENCE_MODE_SWITCH_TO_MODIFICATION,
-    SENTENCE_MODE_SWITCH_TO_SELECTION,
+    SENTENCE_MODE_ALREADY_AT_MODIFIER,
+    SENTENCE_MODE_ALREADY_AT_SELECTOR,
+    SENTENCE_MODE_SWITCH_TO_MODIFIER,
+    SENTENCE_MODE_SWITCH_TO_SELECTOR,
+    SENTENCE_MODE_ALREADY_AT_INPUT,
+    SENTENCE_MODE_ALREADY_AT_OUTPUT,
+    SENTENCE_MODE_SWITCH_TO_INPUT,
+    SENTENCE_MODE_SWITCH_TO_OUTPUT,
     SENTENCE_PARAMETER_ALONE,
     SENTENCE_PARAMETER_AT_LEAF,
     SENTENCE_PARAMETER_AT_ROOT,
@@ -40,14 +44,16 @@ namespace cli_menu {
     SENTENCE_PROGRAM_ERROR,
     SENTENCE_PROGRAM_CANCELED,
     SENTENCE_PROGRAM_DONE,
+    SENTENCE_DROP_SELECTED_INPUT,
+    SENTENCE_DROP_SELECTED_OUTPUT,
     SENTENCE_RESET_INPUT_THIS,
     SENTENCE_RESET_INPUT_DESCENDANTS,
     SENTENCE_RESET_OUTPUT_THIS,
     SENTENCE_RESET_OUTPUT_DESCENDANTS,
-    SENTENCE_SELECT_INPUT_DOWN,
     SENTENCE_SELECT_INPUT_UP,
-    SENTENCE_SELECT_OUTPUT_DOWN,
+    SENTENCE_SELECT_INPUT_DOWN,
     SENTENCE_SELECT_OUTPUT_UP,
+    SENTENCE_SELECT_OUTPUT_DOWN,
     SENTENCE_UNKNOWN_VALUE
   };
 
@@ -64,27 +70,22 @@ namespace cli_menu {
    */
   enum CONTROL_CODE {
     CONTROL_COMMAND_HELP,
-    CONTROL_CONTROLLER_LIST,
     CONTROL_CHILDREN_LIST,
+    CONTROL_CONTROLLER_LIST,
     CONTROL_CLEAR_SCREEN,
     CONTROL_NEIGHBOR_NEXT,
     CONTROL_NEIGHBOR_PREVIOUS,
+    CONTROL_DATA_SELECT_UP,
+    CONTROL_DATA_SELECT_DOWN,
     CONTROL_CHILDREN_ENTER,
     CONTROL_CHILDREN_EXECUTE,
-    CONTROL_SWITCH_MODIFICATION,
-    CONTROL_SWITCH_SELECTION,
-    CONTROL_SELECT_INPUT_DOWN,
-    CONTROL_SELECT_INPUT_UP,
-    CONTROL_SELECT_OUTPUT_DOWN,
-    CONTROL_SELECT_OUTPUT_UP,
-    CONTROL_VIEW_INPUT_THIS,
-    CONTROL_VIEW_INPUT_CHILDREN,
-    CONTROL_VIEW_OUTPUT_THIS,
-    CONTROL_VIEW_OUTPUT_CHILDREN,
-    CONTROL_RESET_INPUT_THIS,
-    CONTROL_RESET_INPUT_DESCENDANTS,
-    CONTROL_RESET_OUTPUT_THIS,
-    CONTROL_RESET_OUTPUT_DESCENDANTS,
+    CONTROL_SWITCH_TO_MODIFIER,
+    CONTROL_SWITCH_TO_SELECTOR,
+    CONTROL_SWITCH_TO_INPUT,
+    CONTROL_SWITCH_TO_OUTPUT,
+    CONTROL_VIEW_DATA_THIS,
+    CONTROL_VIEW_DATA_CHILDREN,
+    CONTROL_DROP_DATA_SELECTED,
     CONTROL_RESET_DATA_THIS,
     CONTROL_RESET_DATA_DESCENDANTS,
     CONTROL_COPY_OUTPUT,
@@ -92,9 +93,9 @@ namespace cli_menu {
     CONTROL_PASTE_SLICED_INPUT,
     CONTROL_NODE_LEVEL_UNDO,
     CONTROL_NODE_LEVEL_REDO,
-    CONTROL_PARENT_BACK,
-    CONTROL_ROOT_BACK,
-    CONTROL_PROGRAM_QUIT,
+    CONTROL_BACK_TO_PARENT,
+    CONTROL_BACK_TO_ROOT,
+    CONTROL_QUIT_PROGRAM,
     CONTROL_UNKNOWN
   };
 
@@ -112,8 +113,8 @@ namespace cli_menu {
     PRESET_KEYWORD_COLOR_SET
   };
 
-  constexpr int SENTENCE_TOTAL = 43;
-  constexpr int CONTROL_TOTAL = 32;
+  constexpr int SENTENCE_TOTAL = 49;
+  constexpr int CONTROL_TOTAL = 27;
   constexpr int PARAMETER_TYPE_TOTAL = 4;
   constexpr int PROGRAM_LABEL_TOTAL = 3;
   constexpr int PRESET_KEYWORD_TOTAL = 5;
@@ -217,10 +218,14 @@ namespace cli_menu {
         mt::CR_STR forbiddenHiddenPasteSentence,
         mt::CR_STR interruptionDialogSentence,
         mt::CR_STR keywordNotFoundSentence,
-        mt::CR_STR modeAlreadyModifyingSentence,
-        mt::CR_STR modeAlreadySelectingSentence,
-        mt::CR_STR modeSwitchToModificationSentence,
-        mt::CR_STR modeSwitchToSelectionSentence,
+        mt::CR_STR modeAlreadyAtModifierSentence,
+        mt::CR_STR modeAlreadyAtSelectorSentence,
+        mt::CR_STR modeSwitchToModifierSentence,
+        mt::CR_STR modeSwitchToSelectorSentence,
+        mt::CR_STR modeAlreadyAtInputSentence,
+        mt::CR_STR modeAlreadyAtOutputSentence,
+        mt::CR_STR modeSwitchToInputSentence,
+        mt::CR_STR modeSwitchToOutputSentence,
         mt::CR_STR parameterAloneSentence,
         mt::CR_STR parameterAtLeafSentence,
         mt::CR_STR parameterAtRootSentence,
@@ -230,14 +235,16 @@ namespace cli_menu {
         mt::CR_STR programErrorSentence,
         mt::CR_STR programCanceledSentence,
         mt::CR_STR programDoneSentence,
+        mt::CR_STR dropSelectedInputSentence,
+        mt::CR_STR dropSelectedOutputSentence,
         mt::CR_STR resetInputThisSentence,
         mt::CR_STR resetInputDescendantsSentence,
         mt::CR_STR resetOutputThisSentence,
         mt::CR_STR resetOutputDescendantsSentence,
-        mt::CR_STR selectInputDownSentence,
         mt::CR_STR selectInputUpSentence,
-        mt::CR_STR selectOutputDownSentence,
+        mt::CR_STR selectInputDownSentence,
         mt::CR_STR selectOutputUpSentence,
+        mt::CR_STR selectOutputDownSentence,
         mt::CR_STR unknownValueSentence
       );
 
@@ -306,27 +313,22 @@ namespace cli_menu {
     struct ageControl {
       static void setTerms(
         mt::CR_STR commandHelpTerm,
-        mt::CR_STR controllerListTerm,
         mt::CR_STR childrenListTerm,
+        mt::CR_STR controllerListTerm,
         mt::CR_STR clearScreenTerm,
         mt::CR_STR neighborNextTerm,
         mt::CR_STR neighborPreviousTerm,
+        mt::CR_STR dataSelectUpTerm,
+        mt::CR_STR dataSelectDownTerm,
         mt::CR_STR childrenEnterTerm,
         mt::CR_STR childrenExecuteTerm,
-        mt::CR_STR switchModificationTerm,
-        mt::CR_STR switchSelectionTerm,
-        mt::CR_STR selectInputDownTerm,
-        mt::CR_STR selectInputUpTerm,
-        mt::CR_STR selectOutputDownTerm,
-        mt::CR_STR selectOutputUpTerm,
-        mt::CR_STR viewInputThisTerm,
-        mt::CR_STR viewInputChildrenTerm,
-        mt::CR_STR viewOutputThisTerm,
-        mt::CR_STR viewOutputChildrenTerm,
-        mt::CR_STR resetInputThisTerm,
-        mt::CR_STR resetInputDescendantsTerm,
-        mt::CR_STR resetOutputThisTerm,
-        mt::CR_STR resetOutputDescendantsTerm,
+        mt::CR_STR switchToModifierTerm,
+        mt::CR_STR switchToSelectorTerm,
+        mt::CR_STR switchToInputTerm,
+        mt::CR_STR switchToOutputTerm,
+        mt::CR_STR viewDataThisTerm,
+        mt::CR_STR viewDataChildrenTerm,
+        mt::CR_STR dropDataSelectedTerm,
         mt::CR_STR resetDataThisTerm,
         mt::CR_STR resetDataDescendantsTerm,
         mt::CR_STR copyOutputTerm,
@@ -334,9 +336,9 @@ namespace cli_menu {
         mt::CR_STR pasteSlicedInputTerm,
         mt::CR_STR nodeLevelUndoTerm,
         mt::CR_STR nodeLevelRedoTerm,
-        mt::CR_STR parentBackTerm,
-        mt::CR_STR rootBackTerm,
-        mt::CR_STR programQuitTerm
+        mt::CR_STR backToParentTerm,
+        mt::CR_STR backToRootTerm,
+        mt::CR_STR quitProgramTerm
       );
 
       void setAbbreviationsTitle(mt::CR_STR title);

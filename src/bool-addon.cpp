@@ -49,9 +49,9 @@ namespace cli_menu {
 
     while (Control::cinDialogInput(rawstr, true)) {
       // cancel
-      if (Control::parentBackTest(rawstr) ||
-        Control::rootBackTest(rawstr) ||
-        Control::programQuitTest(rawstr)
+      if (Control::backToParentTest(rawstr) ||
+        Control::backToRootTest(rawstr) ||
+        Control::quitProgramTest(rawstr)
       ) {
         break;
       }

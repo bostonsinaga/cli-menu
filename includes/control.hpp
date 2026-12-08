@@ -16,38 +16,33 @@ namespace cli_menu {
      * will be 1 level below it when displayed in the 'printAbbreviations' method.
      */
     inline static const std::string symbols[CONTROL_TOTAL][2] = {
-      {":h",   ""}, // CONTROL_COMMAND_HELP
-      {":H",   ""}, // CONTROL_CONTROLLER_LIST
+      {":h", ":H"}, // CONTROL_COMMAND_HELP
       {":l", ":L"}, // CONTROL_CHILDREN_LIST
+      {":?",   ""}, // CONTROL_CONTROLLER_LIST
       {":_",   ""}, // CONTROL_CLEAR_SCREEN
       {":>",   ""}, // CONTROL_NEIGHBOR_NEXT
       {":<",   ""}, // CONTROL_NEIGHBOR_PREVIOUS
-      {":e",   ""}, // CONTROL_CHILDREN_ENTER
-      {":E",   ""}, // CONTROL_CHILDREN_EXECUTE
-      {":m", ":M"}, // CONTROL_SWITCH_MODIFICATION
-      {":s", ":S"}, // CONTROL_SWITCH_SELECTION
-      {":i",   ""}, // CONTROL_SELECT_INPUT_DOWN
-      {":I",   ""}, // CONTROL_SELECT_INPUT_UP
-      {":o",   ""}, // CONTROL_SELECT_OUTPUT_DOWN
-      {":O",   ""}, // CONTROL_SELECT_OUTPUT_UP
-      {":v",   ""}, // CONTROL_VIEW_INPUT_THIS
-      {":V",   ""}, // CONTROL_VIEW_INPUT_CHILDREN
-      {":d",   ""}, // CONTROL_VIEW_OUTPUT_THIS
-      {":D",   ""}, // CONTROL_VIEW_OUTPUT_CHILDREN
-      {":r",   ""}, // CONTROL_RESET_INPUT_THIS
-      {":R",   ""}, // CONTROL_RESET_INPUT_DESCENDANTS
-      {":w",   ""}, // CONTROL_RESET_OUTPUT_THIS
-      {":W",   ""}, // CONTROL_RESET_OUTPUT_DESCENDANTS
-      {":x",   ""}, // CONTROL_RESET_DATA_THIS
-      {":X",   ""}, // CONTROL_RESET_DATA_DESCENDANTS
+      {":-",   ""}, // CONTROL_DATA_SELECT_UP
+      {":+",   ""}, // CONTROL_DATA_SELECT_DOWN
+      {":e", ":E"}, // CONTROL_CHILDREN_ENTER
+      {":f", ":F"}, // CONTROL_CHILDREN_EXECUTE
+      {":m", ":M"}, // CONTROL_SWITCH_TO_MODIFIER
+      {":s", ":S"}, // CONTROL_SWITCH_TO_SELECTOR
+      {":i", ":I"}, // CONTROL_SWITCH_TO_INPUT
+      {":o", ":O"}, // CONTROL_SWITCH_TO_OUTPUT
+      {":v", ":V"}, // CONTROL_VIEW_DATA_THIS
+      {":w", ":W"}, // CONTROL_VIEW_DATA_CHILDREN
+      {":d", ":D"}, // CONTROL_DROP_DATA_SELECTED
+      {":r", ":R"}, // CONTROL_RESET_DATA_THIS
+      {":k", ":K"}, // CONTROL_RESET_DATA_DESCENDANTS
       {":c", ":C"}, // CONTROL_COPY_OUTPUT
-      {":p",   ""}, // CONTROL_PASTE_UNSLICED_INPUT
-      {":P",   ""}, // CONTROL_PASTE_SLICED_INPUT
+      {":p", ":P"}, // CONTROL_PASTE_UNSLICED_INPUT
+      {":u", ":U"}, // CONTROL_PASTE_SLICED_INPUT
       {":z", ":Z"}, // CONTROL_NODE_LEVEL_UNDO
       {":y", ":Y"}, // CONTROL_NODE_LEVEL_REDO
-      {":b",   ""}, // CONTROL_PARENT_BACK
-      {":B",   ""}, // CONTROL_ROOT_BACK
-      {":q", ":Q"}  // CONTROL_PROGRAM_QUIT
+      {":b", ":B"}, // CONTROL_BACK_TO_PARENT
+      {":x", ":X"}, // CONTROL_BACK_TO_ROOT
+      {":q", ":Q"}  // CONTROL_QUIT_PROGRAM
     };
 
     // find 'symbols' pattern in 'rawstr'
@@ -60,27 +55,22 @@ namespace cli_menu {
     Control() = delete;
 
     static bool commandHelpTest(mt::CR_STR rawstr);
-    static bool controllerListTest(mt::CR_STR rawstr);
-    static bool childrenEnterTest(mt::CR_STR rawstr);
-    static bool childrenExecuteTest(mt::CR_STR rawstr);
     static bool childrenListTest(mt::CR_STR rawstr);
+    static bool controllerListTest(mt::CR_STR rawstr);
     static bool clearScreenTest(mt::CR_STR rawstr);
     static bool neighborNextTest(mt::CR_STR rawstr);
     static bool neighborPreviousTest(mt::CR_STR rawstr);
-    static bool switchModifyTest(mt::CR_STR rawstr);
-    static bool switchSelectTest(mt::CR_STR rawstr);
-    static bool selectInputDownTest(mt::CR_STR rawstr);
-    static bool selectInputUpTest(mt::CR_STR rawstr);
-    static bool selectOutputDownTest(mt::CR_STR rawstr);
-    static bool selectOutputUpTest(mt::CR_STR rawstr);
-    static bool viewInputThisTest(mt::CR_STR rawstr);
-    static bool viewInputChildrenTest(mt::CR_STR rawstr);
-    static bool viewOutputThisTest(mt::CR_STR rawstr);
-    static bool viewOutputChildrenTest(mt::CR_STR rawstr);
-    static bool resetInputThisTest(mt::CR_STR rawstr);
-    static bool resetInputDescendantsTest(mt::CR_STR rawstr);
-    static bool resetOutputThisTest(mt::CR_STR rawstr);
-    static bool resetOutputDescendantsTest(mt::CR_STR rawstr);
+    static bool dataSelectUpTest(mt::CR_STR rawstr);
+    static bool dataSelectDownTest(mt::CR_STR rawstr);
+    static bool childrenEnterTest(mt::CR_STR rawstr);
+    static bool childrenExecuteTest(mt::CR_STR rawstr);
+    static bool switchToModifierTest(mt::CR_STR rawstr);
+    static bool switchToSelectorTest(mt::CR_STR rawstr);
+    static bool switchToInputTest(mt::CR_STR rawstr);
+    static bool switchToOutputTest(mt::CR_STR rawstr);
+    static bool viewDataThisTest(mt::CR_STR rawstr);
+    static bool viewDataChildrenTest(mt::CR_STR rawstr);
+    static bool dropDataSelectedTest(mt::CR_STR rawstr);
     static bool resetDataThisTest(mt::CR_STR rawstr);
     static bool resetDataDescendantsTest(mt::CR_STR rawstr);
     static bool copyOutputTest(mt::CR_STR rawstr);
@@ -88,9 +78,9 @@ namespace cli_menu {
     static bool pasteSlicedInputTest(mt::CR_STR rawstr);
     static bool nodeLevelUndoTest(mt::CR_STR rawstr);
     static bool nodeLevelRedoTest(mt::CR_STR rawstr);
-    static bool parentBackTest(mt::CR_STR rawstr);
-    static bool rootBackTest(mt::CR_STR rawstr);
-    static bool programQuitTest(mt::CR_STR rawstr);
+    static bool backToParentTest(mt::CR_STR rawstr);
+    static bool backToRootTest(mt::CR_STR rawstr);
+    static bool quitProgramTest(mt::CR_STR rawstr);
     static bool stringIsController(mt::CR_STR rawstr);
 
     static void printAbbreviations(

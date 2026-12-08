@@ -29,6 +29,9 @@ namespace cli_menu {
 
   template <class T, class U>
   class Parameter : public Command {
+  private:
+    bool inout = false;
+
   protected:
     /**
      * Usable for clipboard copy of non-string
@@ -47,42 +50,19 @@ namespace cli_menu {
     /** Input & Output Methods */
 
     bool hasOutput();
-    void resetRequiredFilled(mt::CR_BOL withMessage);
-    void clipboardInputPaste(mt::CR_BOL sliced) override;
-    void clipboardOutputCopy() override;
-    void selectInputDown() override;
-    void selectInputUp() override;
-    void selectOutputDown() override;
-    void selectOutputUp() override;
-    void printInput(mt::CR_BOL withDesignedSticked) override;
-    void printOutput(mt::CR_BOL withDesignedSticked) override;
-    void resetInput(mt::CR_BOL withMessage) override;
-    void resetOutput(mt::CR_BOL withMessage) override;
     void xstrargv(mt::CR_VEC<T> invec);
-
-    void strargv(
-      mt::CR_VEC_STR rawstrs,
-      mt::CR_BOL sliced
-    ) override;
-
-    void displayChildrenData(mt::CR_BOL inputOrOutput);
-    void cleanDescendantData(mt::CR_BOL inputOrOutput);
-
-    void printChildrenInputs() override {
-      displayChildrenData(true);
-    }
-
-    void printChildrenOutputs() override {
-      displayChildrenData(false);
-    }
-
-    void resetDescendantInputs() override {
-      cleanDescendantData(true);
-    }
-
-    void resetDescendantOutputs() override {
-      cleanDescendantData(false);
-    }
+    void resetRequiredFilled(mt::CR_BOL withMessage);
+    bool toggleInput() override;
+    bool toggleOutput() override;
+    void selectData(mt::CR_INT valsign) override;
+    void printData(mt::CR_BOL withDesignedSticked) override;
+    void printChildrenData() override;
+    void dropSelectedData() override;
+    void resetData(mt::CR_BOL withMessage) override;
+    void resetDescendantData() override;
+    void clipboardOutputCopy() override;
+    void clipboardInputPaste(mt::CR_BOL sliced) override;
+    void strargv(mt::CR_VEC_STR rawstrs, mt::CR_BOL sliced) override;
 
     /**
      * Avoid keyword duplication (will destroy existing child
@@ -97,8 +77,13 @@ namespace cli_menu {
     friend class Parameter;
 
   public:
+    // existing data
     Data<T> input;
     Data<U> output;
+
+    // removed data
+    mt::VEC<T> input_x;
+    mt::VEC<U> output_x;
 
     // add generated and returned parameter as this child
     template <typename V, typename W>

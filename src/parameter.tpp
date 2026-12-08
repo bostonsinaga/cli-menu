@@ -57,59 +57,69 @@ namespace cli_menu {
 
           if (!boolTerms.empty()) {
             size_t termsIndex = BooleanAddon::OutputStringRepresentation::termsIndex;
-            outputStringRepresentation = boolTerms[output.selected()][termsIndex];
+            outputStringRepresentation = boolTerms[output.current][termsIndex];
           }
-          else outputStringRepresentation = std::to_string(output.selected());
+          else outputStringRepresentation = std::to_string(output.current);
         }
-        else outputStringRepresentation = std::to_string(output.selected());
+        else outputStringRepresentation = std::to_string(output.current);
 
         Clipboard::copyText(&outputStringRepresentation);
       }
       else if constexpr (PARAM_NUMBER<U>) {
-        outputStringRepresentation = std::to_string(output.selected());
+        outputStringRepresentation = std::to_string(output.current);
         Clipboard::copyText(&outputStringRepresentation);
       }
       else if constexpr (PARAM_CHAR<U>) {
-        outputStringRepresentation = output.selected();
+        outputStringRepresentation = output.current;
         Clipboard::copyText(&outputStringRepresentation);
       }
       else if constexpr (PARAM_STRING<U>) {
-        Clipboard::copyText(&output.selected());
+        Clipboard::copyText(&output.current);
       }
     }
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::selectOutputDown() {
-    if (output.select(1)) {
-      Langu::ageMessage::printTemplateResponse(
-        SENTENCE_SELECT_OUTPUT_DOWN,
-        {std::to_string(output.order())}
-      );
+  bool Parameter<T, U>::toggleInput() {
+    // at output
+    if (inout) {
+      inout = false;
+      return true;
     }
-    else Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+    // at input
+    return false;
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::selectOutputUp() {
-    if (output.select(-1)) {
-      Langu::ageMessage::printTemplateResponse(
-        SENTENCE_SELECT_OUTPUT_UP,
-        {std::to_string(output.order())}
-      );
+  bool Parameter<T, U>::toggleOutput() {
+    // at output
+    if (inout) return false;
+    else { // at input
+      inout = true;
+      return true;
     }
-    else Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::printOutput(mt::CR_BOL withDesignedSticked) {
-    if (withDesignedSticked) {
-      if (output.plural.empty()) {
-        Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+  void Parameter<T, U>::selectData(mt::CR_INT valsign) {
+    if (inout) { // at output
+      if (output.select(valsign)) {
+        Langu::ageMessage::printTemplateResponse(
+          valsign > 0 ? SENTENCE_SELECT_OUTPUT_DOWN : SENTENCE_SELECT_OUTPUT_UP,
+          {std::to_string(input.getIndex())}
+        );
       }
-      else output.print(Console::IndentSticked(), ConlorHighlightSticked);
+      else Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
     }
-    else output.print(Console::IndentBranched(), ConlorHighlightBranched);
+    else { // at input
+      if (input.select(valsign)) {
+        Langu::ageMessage::printTemplateResponse(
+          valsign > 0 ? SENTENCE_SELECT_INPUT_DOWN : SENTENCE_SELECT_INPUT_UP,
+          {std::to_string(input.getIndex())}
+        );
+      }
+      else Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
+    }
   }
 
   template <typename T, typename U>
@@ -123,51 +133,53 @@ namespace cli_menu {
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::selectInputDown() {
-    if (input.select(1)) {
-      Langu::ageMessage::printTemplateResponse(
-        SENTENCE_SELECT_INPUT_DOWN,
-        {std::to_string(input.order())}
-      );
-    }
-    else Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
-  }
-
-  template <typename T, typename U>
-  void Parameter<T, U>::selectInputUp() {
-    if (input.select(-1)) {
-      Langu::ageMessage::printTemplateResponse(
-        SENTENCE_SELECT_INPUT_UP,
-        {std::to_string(input.order())}
-      );
-    }
-    else Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
-  }
-
-  template <typename T, typename U>
-  void Parameter<T, U>::printInput(mt::CR_BOL withDesignedSticked) {
-    if (withDesignedSticked) {
-      if (input.plural.empty()) {
-        Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
+  void Parameter<T, U>::printData(mt::CR_BOL withDesignedSticked) {
+    if (inout) { // at output
+      if (withDesignedSticked) {
+        if (output.plural.empty()) {
+          Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+        }
+        else output.print(Console::IndentSticked(), ConlorHighlightSticked);
       }
-      else input.print(Console::IndentSticked(), ConlorHighlightSticked);
+      else output.print(Console::IndentBranched(), ConlorHighlightBranched);
     }
-    else input.print(Console::IndentBranched(), ConlorHighlightBranched);
+    else { // at input
+      if (withDesignedSticked) {
+        if (input.plural.empty()) {
+          Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
+        }
+        else input.print(Console::IndentSticked(), ConlorHighlightSticked);
+      }
+      else input.print(Console::IndentBranched(), ConlorHighlightBranched);
+    }
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::resetInput(mt::CR_BOL withMessage) {
-    input.plural = {};
-    resetRequiredFilled(withMessage);
-  }
+  void Parameter<T, U>::printChildrenData() {
+    if (hasChildren()) {
+      getChildren()->head()->forEach(
+        [&](mt_ds::LinkedList *current)->bool {
 
-  template <typename T, typename U>
-  void Parameter<T, U>::resetOutput(mt::CR_BOL withMessage) {
-    output.plural = {};
+          // only for ortho node
+          if (!static_cast<Command*>(current)->isPseudo()) {
+            std::cout << '\r';
 
-    if (withMessage) Langu::ageMessage::printResponse(
-      SENTENCE_RESET_OUTPUT_THIS
-    );
+            static_cast<Command*>(current)->printKeyword(
+              CONLOR_TITLE, Console::IndentSticked()
+            );
+
+            // print input or output
+            static_cast<Parameter*>(current)->printData(false);
+          }
+
+          return true;
+        }
+      );
+
+      // remove indentation
+      std::cout << '\r';
+    }
+    else Langu::ageMessage::printResponse(SENTENCE_PARAMETER_AT_LEAF);
   }
 
   template <typename T, typename U>
@@ -278,50 +290,79 @@ namespace cli_menu {
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::displayChildrenData(mt::CR_BOL inputOrOutput) {
-    if (hasChildren()) {
-      getChildren()->head()->forEach(
-        [&](mt_ds::LinkedList *current)->bool {
+  void Parameter<T, U>::dropSelectedData() {
+    if (inout) {
+      // empty output
+      if (output.plural.empty()) {
+        Langu::ageMessage::printResponse(SENTENCE_EMPTY_OUTPUT_THIS);
+      }
+      else { // output exist
+        output_x.push_back(output.current);
 
-          // only for ortho node
-          if (!static_cast<Command*>(current)->isPseudo()) {
-            std::cout << '\r';
+        mt_uti::VecTool<U>::eraseSingleStable(
+          output.plural, output.getIndex()
+        );
 
-            static_cast<Command*>(current)->printKeyword(
-              CONLOR_TITLE, Console::IndentSticked()
-            );
+        Langu::ageMessage::printTemplateResponse(
+          SENTENCE_DROP_SELECTED_OUTPUT,
+          {std::to_string(output.getIndex())}
+        );
 
-            // input or output selection
-            if (inputOrOutput) static_cast<Parameter*>(current)->printInput(false);
-            else static_cast<Parameter*>(current)->printOutput(false);
-          }
-
-          return true;
-        }
-      );
-
-      // remove indentation
-      std::cout << '\r';
+        output.relimitIndex();
+      }
     }
-    else Langu::ageMessage::printResponse(SENTENCE_PARAMETER_AT_LEAF);
+    else {
+      // empty input
+      if (input.plural.empty()) {
+        Langu::ageMessage::printResponse(SENTENCE_EMPTY_INPUT_THIS);
+      }
+      else { // input exist
+        input_x.push_back(input.current);
+
+        mt_uti::VecTool<T>::eraseSingleStable(
+          input.plural, input.getIndex()
+        );
+
+        Langu::ageMessage::printTemplateResponse(
+          SENTENCE_DROP_SELECTED_INPUT,
+          {std::to_string(input.getIndex())}
+        );
+
+        input.relimitIndex();
+      }
+    }
   }
 
   template <typename T, typename U>
-  void Parameter<T, U>::cleanDescendantData(mt::CR_BOL inputOrOutput) {
+  void Parameter<T, U>::resetData(mt::CR_BOL withMessage) {
+    if (inout) { // at output
+      output.plural = {};
 
+      if (withMessage) Langu::ageMessage::printResponse(
+        SENTENCE_RESET_OUTPUT_THIS
+      );
+    }
+    else { // at input
+      input.plural = {};
+      resetRequiredFilled(withMessage);
+    }
+  }
+
+  template <typename T, typename U>
+  void Parameter<T, U>::resetDescendantData() {
     // reset children down to the leaves
     if (getChildren()) {
       getChildren()->traverse(
         [&](mt_ds::LinkedList *current)->bool {
-          if (inputOrOutput) static_cast<Parameter*>(current)->resetInput(false);
-          else static_cast<Parameter*>(current)->resetOutput(false);
+          // reset input or output
+          static_cast<Parameter*>(current)->resetData(false);
           return true;
         }
       );
     }
 
     Langu::ageMessage::printResponse(
-      inputOrOutput ? SENTENCE_RESET_INPUT_DESCENDANTS : SENTENCE_RESET_OUTPUT_DESCENDANTS
+      inout ? SENTENCE_RESET_OUTPUT_DESCENDANTS : SENTENCE_RESET_INPUT_DESCENDANTS
     );
   }
 

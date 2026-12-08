@@ -176,7 +176,7 @@ namespace cli_menu {
     Command::phaseCode = COMMAND_PHASE_DIALOG;
     std::string rawstr, seqNames = generateSequentialRootNames();
 
-    // outline or fill style    
+    // outline or fill style
     Console::logStylishHeader(seqNames, editing);
 
     while (Control::cinDialogInput(rawstr, editing)) {
@@ -208,6 +208,14 @@ namespace cli_menu {
         Command *lastCom = goToNeighbor(LEFT);
         if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;
       }
+      // DATA SELECT UP
+      else if (Control::dataSelectUpTest(rawstr)) {
+        selectData(-1);
+      }
+      // DATA SELECT DOWN
+      else if (Control::dataSelectDownTest(rawstr)) {
+        selectData(1);
+      }
       // ENTER CHILDREN
       else if (Control::childrenEnterTest(rawstr)) {        
         Command *lastCom = enter();
@@ -219,19 +227,19 @@ namespace cli_menu {
         if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;
       }
       // MODIFY INPUT
-      else if (Control::switchModifyTest(rawstr)) {
+      else if (Control::switchToModifierTest(rawstr)) {
         // repeating control warning
         if (editing) {
-          Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_MODIFYING);          
+          Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_MODIFIER);          
         }
         else { // switch to edit mode
           editing = true;
-          Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_MODIFICATION);
+          Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_MODIFIER);
           Console::logStylishHeader(seqNames, editing);
         }
       }
       // SELECT COMMAND
-      else if (Control::switchSelectTest(rawstr)) {
+      else if (Control::switchToSelectorTest(rawstr)) {
         // switching mode is prohibited
         if (Command::interruptionDialogued) {
           printInterruptionDialoguedResponse();
@@ -240,71 +248,47 @@ namespace cli_menu {
           // switch to select mode
           if (editing) {
             editing = false;
-            Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_SELECTION);
+            Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_SELECTOR);
             Console::logStylishHeader(seqNames, editing);
           }
           else { // repeating control warning
-            Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_SELECTING);
+            Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_SELECTOR);
           }
         }
       }
-      // SELECT INPUT DOWN
-      else if (Control::selectInputDownTest(rawstr)) {
-        selectInputDown();
+      // SWITCH INPUT
+      else if (Control::switchToInputTest(rawstr)) {
+        if (toggleInput()) {
+          Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_INPUT);
+        }
+        else Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_INPUT);
       }
-      // SELECT INPUT UP
-      else if (Control::selectInputUpTest(rawstr)) {
-        selectInputUp();
+      // SWITCH OUTPUT
+      else if (Control::switchToOutputTest(rawstr)) {
+        if (toggleOutput()) {
+          Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_OUTPUT);
+        }
+        else Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_OUTPUT);
       }
-      // SELECT OUTPUT DOWN
-      else if (Control::selectOutputDownTest(rawstr)) {
-        selectOutputDown();
+      // VIEW THIS DATA
+      else if (Control::viewDataThisTest(rawstr)) {
+        printData(true);
       }
-      // SELECT OUTPUT UP
-      else if (Control::selectOutputUpTest(rawstr)) {
-        selectOutputUp();
+      // VIEW CHILDREN DATA
+      else if (Control::viewDataChildrenTest(rawstr)) {
+        printChildrenData();
       }
-      // VIEW THIS INPUT
-      else if (Control::viewInputThisTest(rawstr)) {
-        printInput(true);
+      // DROP SELECTED DATA
+      else if (Control::dropDataSelectedTest(rawstr)) {
+        dropSelectedData();
       }
-      // VIEW CHILDREN INPUTS
-      else if (Control::viewInputChildrenTest(rawstr)) {
-        printChildrenInputs();
-      }
-      // VIEW THIS OUTPUT
-      else if (Control::viewOutputThisTest(rawstr)) {
-        printOutput(true);
-      }
-      // VIEW CHILDREN OUTPUTS
-      else if (Control::viewOutputChildrenTest(rawstr)) {
-        printChildrenOutputs();
-      }
-      // RESET THIS INPUT
-      else if (Control::resetInputThisTest(rawstr)) {
-        resetInput(true);
-      }
-      // RESET DESCENDANT INPUTS
-      else if (Control::resetInputDescendantsTest(rawstr)) {
-        resetDescendantInputs();
-      }
-      // RESET THIS OUTPUT
-      else if (Control::resetOutputThisTest(rawstr)) {
-        resetOutput(true);
-      }
-      // RESET DESCENDANT OUTPUTS
-      else if (Control::resetOutputDescendantsTest(rawstr)) {
-        resetDescendantOutputs();
-      }
-      // RESET THIS DATA
+      // RESET DATA
       else if (Control::resetDataThisTest(rawstr)) {
-        resetInput(true);
-        resetOutput(true);
+        resetData(true);
       }
       // RESET DESCENDANT DATA
       else if (Control::resetDataDescendantsTest(rawstr)) {
-        resetDescendantInputs();
-        resetDescendantOutputs();
+        resetDescendantData();
       }
       // CLIPBOARD COPY OUTPUT
       else if (Control::copyOutputTest(rawstr)) {
@@ -331,18 +315,18 @@ namespace cli_menu {
         if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;
       }
       // BACK TO PARENT
-      else if (Control::parentBackTest(rawstr)) {
+      else if (Control::backToParentTest(rawstr)) {
         Command *lastCom = backTo(getParent());
         if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;
       }
       // BACK TO ROOT
-      else if (Control::rootBackTest(rawstr)) {
+      else if (Control::backToRootTest(rawstr)) {
         mt_ds::GeneralTree *root = getRoot();
         Command *lastCom = backTo(root == this ? nullptr : root);
         if (lastCom->statusCode != COMMAND_ONGOING) return lastCom;
       }
       // EXIT PROGRAM
-      else if (Control::programQuitTest(rawstr)) {
+      else if (Control::quitProgramTest(rawstr)) {
         break;
       }
       // WILD VALUE

@@ -140,14 +140,22 @@ namespace cli_menu {
     "prohibited until the remaining direct inputs are processed",
     // SENTENCE_KEYWORD_NOT_FOUND
     "keyword '$' is not found",
-    // SENTENCE_MODE_ALREADY_MODIFYING
+    // SENTENCE_MODE_ALREADY_AT_MODIFIER
     "already in edit mode",
-    // SENTENCE_MODE_ALREADY_SELECTING
+    // SENTENCE_MODE_ALREADY_AT_SELECTOR
     "already in select mode",
-    // SENTENCE_MODE_SWITCH_TO_MODIFICATION
+    // SENTENCE_MODE_SWITCH_TO_MODIFIER
     "switch to edit mode",
-    // SENTENCE_MODE_SWITCH_TO_SELECTION
+    // SENTENCE_MODE_SWITCH_TO_SELECTOR
     "switch to select mode",
+    // SENTENCE_MODE_ALREADY_AT_INPUT
+    "already in input mode",
+    // SENTENCE_MODE_ALREADY_AT_OUTPUT
+    "already in output mode",
+    // SENTENCE_MODE_SWITCH_TO_INPUT
+    "switch to input mode",
+    // SENTENCE_MODE_SWITCH_TO_OUTPUT
+    "switch to output mode",
     // SENTENCE_PARAMETER_ALONE
     "this node has no neighbors",
     // SENTENCE_PARAMETER_AT_LEAF
@@ -166,22 +174,26 @@ namespace cli_menu {
     "CANCELED",
     // SENTENCE_PROGRAM_DONE
     "DONE",
+    // SENTENCE_DROP_SELECTED_INPUT
+    "selected input dropped at $",
+    // SENTENCE_DROP_SELECTED_OUTPUT
+    "selected output dropped at $",
     // SENTENCE_RESET_INPUT_THIS
-    "this input is removed",
+    "this input is cleared",
     // SENTENCE_RESET_INPUT_DESCENDANTS
-    "descendant inputs are removed",
+    "descendant inputs are cleared",
     // SENTENCE_RESET_OUTPUT_THIS
-    "this output is removed",
+    "this output is cleared",
     // SENTENCE_RESET_OUTPUT_DESCENDANTS
-    "descendant outputs are removed",
-    // SENTENCE_SELECT_INPUT_DOWN
-    "input selected down [$]",
+    "descendant outputs are cleared",
     // SENTENCE_SELECT_INPUT_UP
-    "input selected up [$]",
-    // SENTENCE_SELECT_OUTPUT_DOWN
-    "output selected down [$]",
+    "input selected up to $",
+    // SENTENCE_SELECT_INPUT_DOWN
+    "input selected down to $",
     // SENTENCE_SELECT_OUTPUT_UP
-    "output selected up [$]",
+    "output selected up to $",
+    // SENTENCE_SELECT_OUTPUT_DOWN
+    "output selected down to $",
     // SENTENCE_UNKNOWN_VALUE
     "unknown value '$'"
   }}};
@@ -229,13 +241,21 @@ namespace cli_menu {
     CONLOR_ERROR,
     // SENTENCE_KEYWORD_NOT_FOUND
     CONLOR_ERROR,
-    // SENTENCE_MODE_ALREADY_MODIFYING
+    // SENTENCE_MODE_ALREADY_AT_MODIFIER
     CONLOR_WARNING,
-    // SENTENCE_MODE_ALREADY_SELECTING
+    // SENTENCE_MODE_ALREADY_AT_SELECTOR
     CONLOR_WARNING,
-    // SENTENCE_MODE_SWITCH_TO_MODIFICATION
+    // SENTENCE_MODE_SWITCH_TO_MODIFIER
     CONLOR_HINT,
-    // SENTENCE_MODE_SWITCH_TO_SELECTION
+    // SENTENCE_MODE_SWITCH_TO_SELECTOR
+    CONLOR_HINT,
+    // SENTENCE_MODE_ALREADY_AT_INPUT
+    CONLOR_WARNING,
+    // SENTENCE_MODE_ALREADY_AT_OUTPUT
+    CONLOR_WARNING,
+    // SENTENCE_MODE_SWITCH_TO_INPUT
+    CONLOR_HINT,
+    // SENTENCE_MODE_SWITCH_TO_OUTPUT
     CONLOR_HINT,
     // SENTENCE_PARAMETER_ALONE
     CONLOR_WARNING,
@@ -255,6 +275,10 @@ namespace cli_menu {
     CONLOR_CANCEL,
     // SENTENCE_PROGRAM_DONE
     CONLOR_CORRECT,
+    // SENTENCE_DROP_SELECTED_INPUT
+    CONLOR_HINT,
+    // SENTENCE_DROP_SELECTED_OUTPUT
+    CONLOR_HINT,
     // SENTENCE_RESET_INPUT_THIS
     CONLOR_HINT,
     // SENTENCE_RESET_INPUT_DESCENDANTS
@@ -263,13 +287,13 @@ namespace cli_menu {
     CONLOR_HINT,
     // SENTENCE_RESET_OUTPUT_DESCENDANTS
     CONLOR_HINT,
-    // SENTENCE_SELECT_INPUT_DOWN
-    CONLOR_HINT,
     // SENTENCE_SELECT_INPUT_UP
     CONLOR_HINT,
-    // SENTENCE_SELECT_OUTPUT_DOWN
+    // SENTENCE_SELECT_INPUT_DOWN
     CONLOR_HINT,
     // SENTENCE_SELECT_OUTPUT_UP
+    CONLOR_HINT,
+    // SENTENCE_SELECT_OUTPUT_DOWN
     CONLOR_HINT,
     // SENTENCE_UNKNOWN_VALUE
     CONLOR_ERROR
@@ -297,10 +321,14 @@ namespace cli_menu {
     mt::CR_STR forbiddenHiddenPasteSentence,
     mt::CR_STR interruptionDialogSentence,
     mt::CR_STR keywordNotFoundSentence,
-    mt::CR_STR modeAlreadyModifyingSentence,
-    mt::CR_STR modeAlreadySelectingSentence,
-    mt::CR_STR modeSwitchToModificationSentence,
-    mt::CR_STR modeSwitchToSelectionSentence,
+    mt::CR_STR modeAlreadyAtModifierSentence,
+    mt::CR_STR modeAlreadyAtSelectorSentence,
+    mt::CR_STR modeSwitchToModifierSentence,
+    mt::CR_STR modeSwitchToSelectorSentence,
+    mt::CR_STR modeAlreadyAtInputSentence,
+    mt::CR_STR modeAlreadyAtOutputSentence,
+    mt::CR_STR modeSwitchToInputSentence,
+    mt::CR_STR modeSwitchToOutputSentence,
     mt::CR_STR parameterAloneSentence,
     mt::CR_STR parameterAtLeafSentence,
     mt::CR_STR parameterAtRootSentence,
@@ -310,14 +338,16 @@ namespace cli_menu {
     mt::CR_STR programErrorSentence,
     mt::CR_STR programCanceledSentence,
     mt::CR_STR programDoneSentence,
+    mt::CR_STR dropSelectedInputSentence,
+    mt::CR_STR dropSelectedOutputSentence,
     mt::CR_STR resetInputThisSentence,
     mt::CR_STR resetInputDescendantsSentence,
     mt::CR_STR resetOutputThisSentence,
     mt::CR_STR resetOutputDescendantsSentence,
-    mt::CR_STR selectInputDownSentence,
     mt::CR_STR selectInputUpSentence,
-    mt::CR_STR selectOutputDownSentence,
+    mt::CR_STR selectInputDownSentence,
     mt::CR_STR selectOutputUpSentence,
+    mt::CR_STR selectOutputDownSentence,
     mt::CR_STR unknownValueSentence
   ) {
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_ARGUMENT_ADDED] = argumentAddedSentence;
@@ -341,10 +371,14 @@ namespace cli_menu {
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_FORBIDDEN_HIDDEN_PASTE] = forbiddenHiddenPasteSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_INTERRUPTION_DIALOG] = interruptionDialogSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_KEYWORD_NOT_FOUND] = keywordNotFoundSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_MODIFYING] = modeAlreadyModifyingSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_SELECTING] = modeAlreadySelectingSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_MODIFICATION] = modeSwitchToModificationSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_SELECTION] = modeSwitchToSelectionSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_AT_MODIFIER] = modeAlreadyAtModifierSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_AT_SELECTOR] = modeAlreadyAtSelectorSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_MODIFIER] = modeSwitchToModifierSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_SELECTOR] = modeSwitchToSelectorSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_AT_INPUT] = modeAlreadyAtInputSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_ALREADY_AT_OUTPUT] = modeAlreadyAtOutputSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_INPUT] = modeSwitchToInputSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_MODE_SWITCH_TO_OUTPUT] = modeSwitchToOutputSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PARAMETER_ALONE] = parameterAloneSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PARAMETER_AT_LEAF] = parameterAtLeafSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PARAMETER_AT_ROOT] = parameterAtRootSentence;
@@ -354,14 +388,16 @@ namespace cli_menu {
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PROGRAM_ERROR] = programErrorSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PROGRAM_CANCELED] = programCanceledSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_PROGRAM_DONE] = programDoneSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_DROP_SELECTED_INPUT] = dropSelectedInputSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_DROP_SELECTED_OUTPUT] = dropSelectedOutputSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_RESET_INPUT_THIS] = resetInputThisSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_RESET_INPUT_DESCENDANTS] = resetInputDescendantsSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_RESET_OUTPUT_THIS] = resetOutputThisSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_RESET_OUTPUT_DESCENDANTS] = resetOutputDescendantsSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_INPUT_DOWN] = selectInputDownSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_INPUT_UP] = selectInputUpSentence;
-    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_OUTPUT_DOWN] = selectOutputDownSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_INPUT_DOWN] = selectInputDownSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_OUTPUT_UP] = selectOutputUpSentence;
+    Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_SELECT_OUTPUT_DOWN] = selectOutputDownSentence;
     Langu::xMessage::sentences[Langu::xManager::currentISOCode][SENTENCE_UNKNOWN_VALUE] = unknownValueSentence;
   }
 
@@ -522,27 +558,22 @@ namespace cli_menu {
 
   mt::UNORMAP_STR<mt::ARR_STR<CONTROL_TOTAL>> Langu::xControl::terms = {{ Langu::xManager::defaultISOCode, {
     "show this help",                      // CONTROL_COMMAND_HELP
-    "show controller list",                // CONTROL_CONTROLLER_LIST
     "show children list",                  // CONTROL_CHILDREN_LIST
+    "show controller list",                // CONTROL_CONTROLLER_LIST
     "clear terminal screen",               // CONTROL_CLEAR_SCREEN
     "go to next neighbor",                 // CONTROL_NEIGHBOR_NEXT
     "go to previous neighbor",             // CONTROL_NEIGHBOR_PREVIOUS
+    "select data up",                      // CONTROL_DATA_SELECT_UP
+    "select data down",                    // CONTROL_DATA_SELECT_DOWN
     "enter children level",                // CONTROL_CHILDREN_ENTER
     "execute callbacks",                   // CONTROL_CHILDREN_EXECUTE
-    "modify this input",                   // CONTROL_SWITCH_MODIFICATION
-    "select another node",                 // CONTROL_SWITCH_SELECTION
-    "select input up",                     // CONTROL_SELECT_INPUT_DOWN
-    "select input down",                   // CONTROL_SELECT_INPUT_UP
-    "select output up",                    // CONTROL_SELECT_OUTPUT_DOWN
-    "select output down",                  // CONTROL_SELECT_OUTPUT_UP
-    "view this input",                     // CONTROL_VIEW_INPUT_THIS
-    "view descendant inputs",              // CONTROL_VIEW_INPUT_CHILDREN
-    "view this output",                    // CONTROL_VIEW_OUTPUT_THIS
-    "view descendant outputs",             // CONTROL_VIEW_OUTPUT_CHILDREN
-    "reset this input",                    // CONTROL_RESET_INPUT_THIS
-    "reset descendant inputs",             // CONTROL_RESET_INPUT_DESCENDANTS
-    "reset this output",                   // CONTROL_RESET_OUTPUT_THIS
-    "reset descendant outputs",            // CONTROL_RESET_OUTPUT_DESCENDANTS
+    "modify this input",                   // CONTROL_SWITCH_TO_MODIFIER
+    "select another node",                 // CONTROL_SWITCH_TO_SELECTOR
+    "work on input",                       // CONTROL_SWITCH_TO_INPUT
+    "work on output",                      // CONTROL_SWITCH_TO_OUTPUT
+    "view this data",                      // CONTROL_VIEW_DATA_THIS
+    "view children data",                  // CONTROL_VIEW_DATA_CHILDREN
+    "drop selected data",                  // CONTROL_DROP_DATA_SELECTED
     "reset this data",                     // CONTROL_RESET_DATA_THIS
     "reset descendant data",               // CONTROL_RESET_DATA_DESCENDANTS
     "copy text from this output",          // CONTROL_COPY_OUTPUT
@@ -550,9 +581,9 @@ namespace cli_menu {
     "paste sliced text into this input",   // CONTROL_PASTE_SLICED_INPUT
     "undo node step",                      // CONTROL_NODE_LEVEL_UNDO
     "redo node step",                      // CONTROL_NODE_LEVEL_REDO
-    "back to parent level",                // CONTROL_PARENT_BACK
-    "back to root level",                  // CONTROL_ROOT_BACK
-    "exit program"                         // CONTROL_PROGRAM_QUIT
+    "back to parent level",                // CONTROL_BACK_TO_PARENT
+    "back to root level",                  // CONTROL_BACK_TO_ROOT
+    "exit program"                         // CONTROL_QUIT_PROGRAM
   }}};
 
   mt::UNORMAP_STR<std::string>
@@ -576,27 +607,22 @@ namespace cli_menu {
 
   void Langu::ageControl::setTerms(
     mt::CR_STR commandHelpTerm,
-    mt::CR_STR controllerListTerm,
     mt::CR_STR childrenListTerm,
+    mt::CR_STR controllerListTerm,
     mt::CR_STR clearScreenTerm,
     mt::CR_STR neighborNextTerm,
     mt::CR_STR neighborPreviousTerm,
+    mt::CR_STR dataSelectUpTerm,
+    mt::CR_STR dataSelectDownTerm,
     mt::CR_STR childrenEnterTerm,
     mt::CR_STR childrenExecuteTerm,
-    mt::CR_STR switchModificationTerm,
-    mt::CR_STR switchSelectionTerm,
-    mt::CR_STR selectInputDownTerm,
-    mt::CR_STR selectInputUpTerm,
-    mt::CR_STR selectOutputDownTerm,
-    mt::CR_STR selectOutputUpTerm,
-    mt::CR_STR viewInputThisTerm,
-    mt::CR_STR viewInputChildrenTerm,
-    mt::CR_STR viewOutputThisTerm,
-    mt::CR_STR viewOutputChildrenTerm,
-    mt::CR_STR resetInputThisTerm,
-    mt::CR_STR resetInputDescendantsTerm,
-    mt::CR_STR resetOutputThisTerm,
-    mt::CR_STR resetOutputDescendantsTerm,
+    mt::CR_STR switchToModifierTerm,
+    mt::CR_STR switchToSelectorTerm,
+    mt::CR_STR switchToInputTerm,
+    mt::CR_STR switchToOutputTerm,
+    mt::CR_STR viewDataThisTerm,
+    mt::CR_STR viewDataChildrenTerm,
+    mt::CR_STR dropDataSelectedTerm,
     mt::CR_STR resetDataThisTerm,
     mt::CR_STR resetDataDescendantsTerm,
     mt::CR_STR copyOutputTerm,
@@ -604,32 +630,27 @@ namespace cli_menu {
     mt::CR_STR pasteSlicedInputTerm,
     mt::CR_STR nodeLevelUndoTerm,
     mt::CR_STR nodeLevelRedoTerm,
-    mt::CR_STR parentBackTerm,
-    mt::CR_STR rootBackTerm,
-    mt::CR_STR programQuitTerm
+    mt::CR_STR backToParentTerm,
+    mt::CR_STR backToRootTerm,
+    mt::CR_STR quitProgramTerm
   ) {
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_COMMAND_HELP] = commandHelpTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CONTROLLER_LIST] = controllerListTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CHILDREN_LIST] = childrenListTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CONTROLLER_LIST] = controllerListTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CLEAR_SCREEN] = clearScreenTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NEIGHBOR_NEXT] = neighborNextTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NEIGHBOR_PREVIOUS] = neighborPreviousTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_DATA_SELECT_UP] = dataSelectUpTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_DATA_SELECT_DOWN] = dataSelectDownTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CHILDREN_ENTER] = childrenEnterTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_CHILDREN_EXECUTE] = childrenExecuteTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_MODIFICATION] = switchModificationTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_SELECTION] = switchSelectionTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SELECT_INPUT_DOWN] = selectInputDownTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SELECT_INPUT_UP] = selectInputUpTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SELECT_OUTPUT_DOWN] = selectOutputDownTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SELECT_OUTPUT_UP] = selectOutputUpTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_INPUT_THIS] = viewInputThisTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_INPUT_CHILDREN] = viewInputChildrenTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_OUTPUT_THIS] = viewOutputThisTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_OUTPUT_CHILDREN] = viewOutputChildrenTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_INPUT_THIS] = resetInputThisTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_INPUT_DESCENDANTS] = resetInputDescendantsTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_OUTPUT_THIS] = resetOutputThisTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_OUTPUT_DESCENDANTS] = resetOutputDescendantsTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_TO_MODIFIER] = switchToModifierTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_TO_SELECTOR] = switchToSelectorTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_TO_INPUT] = switchToInputTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_SWITCH_TO_OUTPUT] = switchToOutputTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_DATA_THIS] = viewDataThisTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_VIEW_DATA_CHILDREN] = viewDataChildrenTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_DROP_DATA_SELECTED] = dropDataSelectedTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_DATA_THIS] = resetDataThisTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_RESET_DATA_DESCENDANTS] = resetDataDescendantsTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_COPY_OUTPUT] = copyOutputTerm;
@@ -637,9 +658,9 @@ namespace cli_menu {
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PASTE_SLICED_INPUT] = pasteSlicedInputTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NODE_LEVEL_UNDO] = nodeLevelUndoTerm;
     Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_NODE_LEVEL_REDO] = nodeLevelRedoTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PARENT_BACK] = parentBackTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_ROOT_BACK] = rootBackTerm;
-    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_PROGRAM_QUIT] = programQuitTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_BACK_TO_PARENT] = backToParentTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_BACK_TO_ROOT] = backToRootTerm;
+    Langu::xControl::terms[Langu::xManager::currentISOCode][CONTROL_QUIT_PROGRAM] = quitProgramTerm;
   }
 
   void Langu::ageControl::setAbbreviationsTitle(mt::CR_STR title) {
