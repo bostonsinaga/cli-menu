@@ -87,16 +87,29 @@ namespace cli_menu {
 
     // the vector cannot be empty, but the direction can be zero
     if (!plural.empty()) {
+      index += direction;
 
-      index = (
-        (index + direction - (direction < 0 ? 1 : 0))
-        % plural.size()
-      );
+      if (index >= plural.size()) {
+        // negative
+        if (direction < 0) {
+          index = (plural.size() - 1) - ((SIZE_MAX - index) % plural.size());
+        } // positive
+        else index %= plural.size();
+      }
 
+      current = plural[index];
       return true;
     }
 
     return false;
+  }
+
+  template <typename T>
+  void Data<T>::relimitIndex() {
+    if (index >= plural.size()) {
+      if (plural.empty()) index = 0;
+      else index = plural.size() - 1;
+    }
   }
 
   template <typename T>

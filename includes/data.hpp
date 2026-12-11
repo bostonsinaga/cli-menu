@@ -26,7 +26,7 @@ namespace cli_menu {
     friend class Data;
 
   public:
-    T defval = T();
+    T current = T();
     mt::VEC<T> plural;
 
     virtual mt::VEC_STR stringify();
@@ -38,8 +38,8 @@ namespace cli_menu {
     );
 
     bool select(mt::CR_INT direction);
-    size_t order() const { return index; }
-    T &selected() { return plural.empty() ? defval : plural[index]; }
+    size_t getIndex() const { return index; }
+    void relimitIndex();
 
     void willCroppedDisplay(mt::CR_BOL condition);
     void flushCroppedDisplay();

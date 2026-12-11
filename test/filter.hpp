@@ -17,12 +17,12 @@ void initFilter(
 
       // separate from whitespaces
       mt::VEC_STR words = mt_uti::StrTool::whitespaceSlice(
-        cli_read->input.selected()
+        cli_read->input.current
       );
 
       // filtering 'cli_read' input strings
       for (mt::CR_STR str : words) {
-        if (str.find(parself->input.selected()) != std::string::npos) {
+        if (str.find(parself->input.current) != std::string::npos) {
           parself->output.plural.push_back(str);
         }
       }

@@ -211,7 +211,7 @@ namespace cli_menu {
     applyCustomOut(
       owner, isRequired,
       [](Command *self)->COMMAND_CALLBACK_CODE {
-        std::string filename = static_cast<Parameter<std::string, std::string>*>(self)->input.selected();
+        std::string filename = static_cast<Parameter<std::string, std::string>*>(self)->input.current;
 
         if (filename.empty()) {
 
@@ -222,7 +222,7 @@ namespace cli_menu {
               if (static_cast<Command*>(current)->getKeyword()
                 == Langu::agePreset::getKeyword(PRESET_KEYWORD_IN)
               ) {
-                filename = static_cast<Parameter<std::string, std::string>*>(current)->input.selected();
+                filename = static_cast<Parameter<std::string, std::string>*>(current)->input.current;
                 return false;
               }
 
@@ -264,7 +264,7 @@ namespace cli_menu {
         // write to filename of this recent input
         useTextOut(
           static_cast<Parameter<T, std::string>*>(self->getParent()),
-          static_cast<Parameter<std::string, std::string>*>(self)->input.selected()
+          static_cast<Parameter<std::string, std::string>*>(self)->input.current
         );
 
         return COMMAND_CALLBACK_DONE;
