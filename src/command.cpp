@@ -177,9 +177,9 @@ namespace cli_menu {
     std::string rawstr, seqNames = generateSequentialRootNames();
 
     // outline or fill style
-    Console::logStylishHeader(seqNames, editing);
+    Console::logStylishHeader(seqNames);
 
-    while (Control::cinDialogInput(rawstr, editing)) {
+    while (Control::cinDialogInput(rawstr)) {
       // COMMAND HELP
       if (Control::commandHelpTest(rawstr)) {
         printHelp();
@@ -196,7 +196,7 @@ namespace cli_menu {
       // CLEAR TERMINAL SCREEN
       else if (Control::clearScreenTest(rawstr)) {
         Console::clearScreen();
-        Console::logStylishHeader(seqNames, editing);
+        Console::logStylishHeader(seqNames);
       }
       // NEXT NEIGHBOR
       else if (Control::neighborNextTest(rawstr)) {
@@ -234,8 +234,9 @@ namespace cli_menu {
         }
         else { // switch to edit mode
           editing = true;
+          Console::switchListPointStyle();
           Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_MODIFIER);
-          Console::logStylishHeader(seqNames, editing);
+          Console::logStylishHeader(seqNames);
         }
       }
       // SELECT COMMAND
@@ -248,8 +249,9 @@ namespace cli_menu {
           // switch to select mode
           if (editing) {
             editing = false;
+            Console::switchListPointStyle();
             Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_SELECTOR);
-            Console::logStylishHeader(seqNames, editing);
+            Console::logStylishHeader(seqNames);
           }
           else { // repeating control warning
             Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_SELECTOR);
@@ -259,6 +261,7 @@ namespace cli_menu {
       // SWITCH INPUT
       else if (Control::switchToInputTest(rawstr)) {
         if (toggleInput()) {
+          Console::switchModeColor();
           Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_INPUT);
         }
         else Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_INPUT);
@@ -266,6 +269,7 @@ namespace cli_menu {
       // SWITCH OUTPUT
       else if (Control::switchToOutputTest(rawstr)) {
         if (toggleOutput()) {
+          Console::switchModeColor();
           Langu::ageMessage::printResponse(SENTENCE_MODE_SWITCH_TO_OUTPUT);
         }
         else Langu::ageMessage::printResponse(SENTENCE_MODE_ALREADY_AT_OUTPUT);

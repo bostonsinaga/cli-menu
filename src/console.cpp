@@ -17,10 +17,14 @@ namespace cli_menu {
     COLORS_SET[ORANGE]    // CONLOR_CANCEL
   };
 
-  Color Console::boundaryModifyColor = COLORS_SET[WHITE],
-    Console::boundarySelectionColor = COLORS_SET[SILVER],
-    Console::boxModifyColors[2] = {COLORS_SET[WHITE], COLORS_SET[MINT]},
-    Console::boxSelectionColors[2] = {COLORS_SET[WHITE], COLORS_SET[TEAL]};
+  Color Console::boundaryColors[2] = {
+    COLORS_SET[WHITE], COLORS_SET[GRAY]
+  };
+
+  Color Console::boxColors[2][2] = {
+    {COLORS_SET[WHITE], COLORS_SET[MINT]},
+    {COLORS_SET[WHITE], COLORS_SET[TEAL]}
+  };
 
   /** NORMAL */
 
@@ -95,25 +99,18 @@ namespace cli_menu {
 
   /** SPECIALS */
 
-  mt::CR<Color> Console::chooseBoundaryColor(mt::CR_BOL editing) {
-    return editing ? boundaryModifyColor : boundarySelectionColor;
-  }
-
-  void Console::logBoundaryLine(mt::CR_BOL editing) {
+  void Console::logBoundaryLine() {
     logString(
       std::string(boundaryLineLength, boundaryCharacter) + '\n',
-      chooseBoundaryColor(editing)
+      boundaryColors[modeColorIndex]
     );
   }
 
-  void Console::logStylishHeader(
-    mt::CR_STR title,
-    mt::CR_BOL editing
-  ) {
+  void Console::logStylishHeader(mt::CR_STR title) {
     if (outlineStyle) {
-      logBoundaryLine(editing);
-      logString(title + '\n', chooseBoundaryColor(editing));
-      logBoundaryLine(editing);
+      logBoundaryLine();
+      logString(title + '\n', boundaryColors[modeColorIndex]);
+      logBoundaryLine();
     }
     // filled style
     else {
@@ -125,8 +122,8 @@ namespace cli_menu {
 
       logString(
         ' ' + title + fillerSpaces + '\n',
-        editing ? boxModifyColors[0] : boxSelectionColors[0],
-        editing ? boxModifyColors[1] : boxSelectionColors[1]
+        boxColors[modeColorIndex][0],
+        boxColors[modeColorIndex][1]
       );
     }
   }
@@ -136,7 +133,7 @@ namespace cli_menu {
     mt::CR_STR reason
   ) {
     logString(
-      listPointStyle + ' ' + reason + '\n',
+      listPointStyles[listPointStyleIndex] + ' ' + reason + '\n',
       messageColors[code]
     );
   }

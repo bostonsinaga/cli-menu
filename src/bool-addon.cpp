@@ -47,7 +47,7 @@ namespace cli_menu {
       responseCode, {replacementText}, true
     );
 
-    while (Control::cinDialogInput(rawstr, true)) {
+    while (Control::cinDialogInput(rawstr)) {
       // cancel
       if (Control::backToParentTest(rawstr) ||
         Control::backToRootTest(rawstr) ||

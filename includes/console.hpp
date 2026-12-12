@@ -18,6 +18,8 @@ namespace cli_menu {
   class Console {
   private:
     static constexpr int totalStatus = 9;
+    inline static bool listPointStyleIndex = false;
+    inline static bool modeColorIndex = false;
 
   public:
     Console() = delete;
@@ -63,14 +65,12 @@ namespace cli_menu {
     inline static bool outlineStyle = true;
     inline static char boundaryCharacter = '-';
     inline static size_t boundaryLineLength = 45;
-    inline static std::string listPointStyle = ">";
-    static Color messageColors[totalStatus];
+    inline static std::string listPointStyles[2] {">", "~"};
 
     static Color
-      boundaryModifyColor,
-      boundarySelectionColor,
-      boxModifyColors[2],
-      boxSelectionColors[2];
+      messageColors[totalStatus],
+      boundaryColors[2],
+      boxColors[2][2];
 
     /** NORMAL */
 
@@ -115,20 +115,26 @@ namespace cli_menu {
       mt::CR<Color> background
     );
 
-    /**
-     * SPECIALS
-     * The 'editing' parameter, defined in 'Command::editing',
-     * is used to switch between editing and selecting modes.
-     * In this class, it serves to distinguish the theme.
-     */
+    static void switchListPointStyle() { listPointStyleIndex = !listPointStyleIndex; }
+    static void switchModeColor() { modeColorIndex = !modeColorIndex; }
+    static void logBoundaryLine();
+    static void logStylishHeader(mt::CR_STR title);
 
-    static mt::CR<Color> chooseBoundaryColor(mt::CR_BOL editing);
-    static void logBoundaryLine(mt::CR_BOL editing);
+    static std::string getListPointStyle() {
+      return listPointStyles[listPointStyleIndex];
+    }
 
-    static void logStylishHeader(
-      mt::CR_STR title,
-      mt::CR_BOL editing
-    );
+    static mt::CR<Color> getBoundaryColor() {
+      return boundaryColors[modeColorIndex];
+    }
+
+    static mt::CR<Color> getBoxForegroundColor() {
+      return boxColors[modeColorIndex][0];
+    }
+
+    static mt::CR<Color> getBoxBackgroundColor() {
+      return boxColors[modeColorIndex][1];
+    }
 
     /**
      * Call 'logString' with 'listPointStyle' at the beginning,

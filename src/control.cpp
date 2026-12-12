@@ -274,14 +274,11 @@ namespace cli_menu {
 
   /** Interrupted 'Ctrl+C' Interactions */
 
-  bool Control::cinDialogInput(
-    std::string &buffer,
-    mt::CR_BOL editing
-  ) {
+  bool Control::cinDialogInput(std::string &buffer) {
     // decoration string
     Console::logString(
-      Console::listPointStyle + ' ',
-      Console::chooseBoundaryColor(editing)
+      Console::getListPointStyle() + ' ',
+      Console::getBoundaryColor()
     );
 
     if (Control::INTERRUPTED_CTRL_C.load()) return false; // stop loop

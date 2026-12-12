@@ -97,18 +97,10 @@ namespace cli_menu {
       return sharedEnum;
     }
 
-    /**
-     * INTERRUPTED 'CTRL+C' INTERACTIONS
-     * The 'editing' parameter, defined in 'Command::editing',
-     * is used to switch between edit and select modes.
-     * In this class, it serves to distinguish the theme.
-     */
+    /** Interrupted 'CTRL+C' Interactions */
 
     // decorated input interface
-    static bool cinDialogInput(
-      std::string &buffer,
-      mt::CR_BOL editing
-    );
+    static bool cinDialogInput(std::string &buffer);
 
     // to prevent infinite loop after pressing 'Ctrl+C'
     static void setInterruptedCtrlC(int);
