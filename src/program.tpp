@@ -31,6 +31,27 @@ namespace cli_menu {
       Command::raws.push_back(argv[i]);
     }
 
+    // set all descendants children pointed at start node
+    Command::traverse(
+      [](mt_ds::LinkedList *ll_current)->bool {
+        mt_ds::GeneralTree *gt_current = static_cast<mt_ds::GeneralTree*>(ll_current);
+
+        // find first ortho child
+        if (gt_current->resetPointer()) {
+
+          // also applies to current as pseudo
+          gt_current->setPointer(
+            static_cast<Command*>(gt_current->getChildren())
+            ->findEach([&](Command *current)->bool {
+              return !current->isPseudo();
+            })
+          );
+        }
+
+        return true;
+      }
+    );
+
     /** Start Recursion */
 
     Command *lastNode = Command::match();

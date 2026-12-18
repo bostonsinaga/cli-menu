@@ -146,7 +146,7 @@ namespace cli_menu {
     else if (hasChildren()) {
 
       // find first required child
-      Command *firstRequiredChild = static_cast<Command*>(getChildren()->head())
+      Command *firstRequiredChild = static_cast<Command*>(getChildren())
       ->findEach([](Command *current)->bool {
         return current->required.first;
       });
@@ -191,7 +191,7 @@ namespace cli_menu {
       }
       // LIST CHILDREN
       else if (Control::childrenListTest(rawstr)) {
-        printList(CONLOR_LIST, Console::IndentSticked(), true);
+        printList(ConlorHighlightSticked, Console::IndentSticked(), true);
       }
       // CLEAR TERMINAL SCREEN
       else if (Control::clearScreenTest(rawstr)) {
@@ -376,7 +376,7 @@ namespace cli_menu {
       remember();
 
       // find ortho child
-      return static_cast<Command*>(getChildren()->head())
+      return static_cast<Command*>(getChildren())
       ->findEach([](Command *current)->bool {
         return !current->pseudo;
       })->dialog();
@@ -398,7 +398,7 @@ namespace cli_menu {
     else if (!strictParentHasRequired()) {
 
       Command *firstRequiredChild = hasChildren() ?
-      static_cast<Command*>(getChildren()->head())
+      static_cast<Command*>(getChildren())
       ->findEach([](Command *current)->bool {
         return current->required.first;
       }) : nullptr;
@@ -643,6 +643,12 @@ namespace cli_menu {
       // go to neighbor
       else {
         remember();
+
+        // set parent children pointed to neighbor
+        if (getParent()) {
+          getParent()->setPointer(firstOrthoNeighbor);
+        }
+
         return static_cast<Command*>(firstOrthoNeighbor)->dialog();
       }
     }
@@ -675,11 +681,11 @@ namespace cli_menu {
       Console::messageColors[CONLOR_DESCRIPTION]
     );
 
-    printList(CONLOR_LIST, Console::IndentBranched(), false);
+    printList(ConlorHighlightSticked, Console::IndentBranched(), false);
   }
 
   void Command::printKeyword(
-    mt::CR<CONLOR_CODE> consoleCode,
+    mt::CR<CONLOR_CODE> conlor,
     mt::CR<Console::Indent> indent
   ) {
     // stringified type inside the brackets
@@ -700,12 +706,12 @@ namespace cli_menu {
     // print the strings
     Console::logString(
       indent.get() + keyword + ' ' + stringifiedType + coloredIndicator + '\n',
-      Console::messageColors[consoleCode]
+      Console::messageColors[conlor]
     );
   }
 
   void Command::printList(
-    mt::CR<CONLOR_CODE> consoleCode,
+    mt::CR<ConlorHighlightCodeSet> conlorSet,
     mt::CR<Console::Indent> indent,
     mt::CR_BOL displayAtLeafWarning
   ) {
@@ -714,8 +720,11 @@ namespace cli_menu {
       // print children keyword
       getChildren()->head()->forEach([&](mt_ds::LinkedList *current)->bool {
 
+        // highlight previously visited child
         if (!static_cast<Command*>(current)->pseudo) {
-          static_cast<Command*>(current)->printKeyword(consoleCode, indent);
+          static_cast<Command*>(current)->printKeyword(
+            conlorSet[current == getChildren()], indent
+          );
         }
 
         return true;

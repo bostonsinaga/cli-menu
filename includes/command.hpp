@@ -278,16 +278,17 @@ namespace cli_menu {
 
     /**
      * Print keyword and type.
-     * Can display required or filled indicators.
+     * Display data filling status indicator.
+     * Highlight previously visited child.
      */
     void printKeyword(
-      mt::CR<CONLOR_CODE> consoleCode,
+      mt::CR<CONLOR_CODE> conlor,
       mt::CR<Console::Indent> indent
     );
 
     // print children keywords
     void printList(
-      mt::CR<CONLOR_CODE> consoleCode,
+      mt::CR<ConlorHighlightCodeSet> conlorSet,
       mt::CR<Console::Indent> indent,
       mt::CR_BOL displayAtLeafWarning
     );
